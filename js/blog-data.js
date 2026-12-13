@@ -6,345 +6,21 @@
 
 window.NAGDEV_BLOG_POSTS = [
   {
-    "id": "post-commercial-castor-oil-supplier-gujarat",
-    "slug": "commercial-castor-oil-supplier-gujarat",
-    "title": "Commercial Castor Oil Supplier in Gujarat: Specs & Supply",
+    "id": "post-fpd-castor-oil-for-polyurethane-polyol-synthesis",
+    "slug": "fpd-castor-oil-for-polyurethane-polyol-synthesis",
+    "title": "FPD Castor Oil for Polyol Synthesis: Technical Specs",
     "category": "Technical Guide",
-    "type": "T1",
-    "product_slug": "commercial-castor-oil",
-    "date": "2026-10-01",
-    "author": "Nagdev Products technical team",
-    "readTime": "15 min read",
-    "seoDescription": "Commercial castor oil supplier in Gujarat. Nagdev Products operates a 50 TPD crushing plant in Deodar, supplying unrefined oil for industrial applications.",
-    "coverImage": "images/blog-covers/commercial-castor-oil-supplier-gujarat-800w.webp",
-    "tags": [
-      "bulk commercial castor oil Gujarat",
-      "industrial castor oil Deodar",
-      "unrefined castor oil supplier"
-    ]
-  },
-  {
-    "id": "post-fsg-castor-oil-specifications-bulk-supply",
-    "slug": "fsg-castor-oil-specifications-bulk-supply",
-    "title": "FSG Castor Oil Specifications and Bulk Supply from Gujarat",
-    "category": "Technical Guide",
-    "type": "T1",
-    "product_slug": "first-special-grade-castor-oil",
-    "date": "2026-10-03",
-    "author": "Nagdev Products technical team",
-    "readTime": "14 min read",
-    "seoDescription": "FSG castor oil specifications and bulk supply from Gujarat. Refined, bleached first special grade oil produced at our Deodar plant for commercial buyers.",
-    "coverImage": "images/blog-covers/fsg-castor-oil-specifications-bulk-supply-800w.webp",
-    "tags": [
-      "first special grade castor oil Gujarat",
-      "refined castor oil FSG supplier",
-      "BSS castor oil bulk supply"
-    ]
-  },
-  {
-    "id": "post-first-pressed-degummed-castor-oil-guide",
-    "slug": "first-pressed-degummed-castor-oil-guide",
-    "title": "First Pressed Degummed Castor Oil Guide: Specs & Sourcing",
-    "category": "Technical Guide",
-    "type": "T1",
+    "type": "T2",
     "product_slug": "fpd-castor-oil",
-    "date": "2026-10-05",
-    "author": "Nagdev Products technical team",
-    "readTime": "14 min read",
-    "seoDescription": "First pressed degummed castor oil guide. Learn about FPD specs, water degumming, and bulk procurement from Nagdev Products crushing plant in Gujarat.",
-    "coverImage": "images/blog-covers/first-pressed-degummed-castor-oil-guide-800w.webp",
-    "tags": [
-      "FPD castor oil supplier Gujarat",
-      "degummed castor oil specifications",
-      "water degummed castor oil"
-    ]
-  },
-  {
-    "id": "post-castor-cake-fertilizer-bulk-supply-gujarat",
-    "slug": "castor-cake-fertilizer-bulk-supply-gujarat",
-    "title": "Castor Cake Fertilizer Bulk Supply Gujarat: Specs",
-    "category": "Technical Guide",
-    "type": "T1",
-    "product_slug": "castor-cake",
-    "date": "2026-10-07",
-    "author": "Nagdev Products technical team",
-    "readTime": "14 min read",
-    "seoDescription": "Castor cake fertilizer bulk supply Gujarat. High-nitrogen organic expeller meal produced at our Deodar plant for commercial farm soil fertility.",
-    "coverImage": "images/blog-covers/castor-cake-fertilizer-bulk-supply-gujarat-800w.webp",
-    "tags": [
-      "castor de-oiled cake supplier",
-      "organic castor meal bulk supply",
-      "castor cake fertilizer Deodar"
-    ]
-  },
-  {
-    "id": "post-hydrogenated-castor-oil-bulk-supply-gujarat",
-    "slug": "hydrogenated-castor-oil-bulk-supply-gujarat",
-    "title": "Hydrogenated Castor Oil Bulk Supply Gujarat: Wax & Specs",
-    "category": "Technical Guide",
-    "type": "T1",
-    "product_slug": "hydrogenated-castor-oil",
-    "date": "2026-10-09",
-    "author": "Nagdev Products technical team",
-    "readTime": "15 min read",
-    "seoDescription": "Hydrogenated castor oil bulk supply Gujarat. High-melting castor wax flakes (drop point 85-88\u00b0C) produced at our Deodar plant for greases and coatings.",
-    "coverImage": "images/blog-covers/hydrogenated-castor-oil-bulk-supply-gujarat-800w.webp",
-    "tags": [
-      "castor wax supplier Gujarat",
-      "HCO flakes bulk supply",
-      "hydrogenated castor oil specifications"
-    ]
-  },
-  {
-    "id": "post-dehydrated-castor-oil-technical-guide",
-    "slug": "dehydrated-castor-oil-technical-guide",
-    "title": "Dehydrated Castor Oil Technical Guide: DCO Specs & Supply",
-    "category": "Technical Guide",
-    "type": "T1",
-    "product_slug": "dehydrated-castor-oil",
-    "date": "2026-10-11",
-    "author": "Nagdev Products technical team",
-    "readTime": "15 min read",
-    "seoDescription": "Dehydrated castor oil technical guide. Explore DCO manufacturing, conjugated double bond drying chemistry, viscosity grades, and bulk supply from Gujarat.",
-    "coverImage": "images/blog-covers/dehydrated-castor-oil-technical-guide-800w.webp",
-    "tags": [
-      "DCO supplier Gujarat",
-      "dehydrated castor oil specifications",
-      "conjugated drying oil"
-    ]
-  },
-  {
-    "id": "post-dco-fatty-acid-specifications-guide",
-    "slug": "dco-fatty-acid-specifications-guide",
-    "title": "DCO Fatty Acid Specifications Guide for Industrial Resins",
-    "category": "Technical Guide",
-    "type": "T1",
-    "product_slug": "dco-fatty-acid",
-    "date": "2026-10-13",
-    "author": "Nagdev Products technical team",
-    "readTime": "15 min read",
-    "seoDescription": "DCO fatty acid specifications guide. Discover distilled dehydrated castor oil fatty acid specs, conjugated dienes, and bulk supply from Gujarat.",
-    "coverImage": "images/blog-covers/dco-fatty-acid-specifications-guide-800w.webp",
-    "tags": [
-      "DCO-FA supplier Gujarat",
-      "dehydrated castor fatty acid specs",
-      "conjugated diene fatty acid"
-    ]
-  },
-  {
-    "id": "post-pale-pressed-grade-castor-oil-buyer-guide",
-    "slug": "pale-pressed-grade-castor-oil-buyer-guide",
-    "title": "Pale Pressed Grade Castor Oil Buyer Guide: high quality",
-    "category": "Technical Guide",
-    "type": "T1",
-    "product_slug": "ppg-castor-oil",
-    "date": "2026-10-15",
-    "author": "Nagdev Products technical team",
-    "readTime": "15 min read",
-    "seoDescription": "Pale pressed grade castor oil buyer guide. high-grade, ultra-low color oil from Gujarat. Review specifications, packaging, and technical procurement.",
-    "coverImage": "images/blog-covers/pale-pressed-grade-castor-oil-buyer-guide-800w.webp",
-    "tags": [
-      "PPG castor oil supplier Gujarat",
-      "pale pressed castor oil specifications",
-      "high quality castor oil bulk"
-    ]
-  },
-  {
-    "id": "post-cold-pressed-castor-oil-bulk-procurement",
-    "slug": "cold-pressed-castor-oil-bulk-procurement",
-    "title": "Cold Pressed Castor Oil Bulk Procurement & Technical Specs",
-    "category": "Technical Guide",
-    "type": "T1",
-    "product_slug": "cold-pressed-castor-oil",
-    "date": "2026-10-17",
-    "author": "Nagdev Products technical team",
-    "readTime": "15 min read",
-    "seoDescription": "Cold pressed castor oil bulk procurement from Gujarat. Virgin single-press mechanical extraction, low peroxide value, produced at our Deodar plant.",
-    "coverImage": "images/blog-covers/cold-pressed-castor-oil-bulk-procurement-800w.webp",
-    "tags": [
-      "virgin cold pressed castor oil Gujarat",
-      "cold pressed castor oil supplier",
-      "pure cold pressed castor oil bulk"
-    ]
-  },
-  {
-    "id": "post-castor-oil-bp-monograph-buyer-guide",
-    "slug": "castor-oil-bp-monograph-buyer-guide",
-    "title": "Castor Oil BP Monograph Buyer Guide: Quality Standards",
-    "category": "Technical Guide",
-    "type": "T1",
-    "product_slug": "castor-oil-bp93",
-    "date": "2026-10-19",
-    "author": "Nagdev Products technical team",
-    "readTime": "13 min read",
-    "seoDescription": "Castor oil BP monograph buyer guide. British Pharmacopoeia criteria, optical rotation, analytical testing, and qualification from our plant in Deodar, Gujarat.",
-    "coverImage": "images/blog-covers/castor-oil-bp-monograph-buyer-guide-800w.webp",
-    "tags": [
-      "castor oil BP specifications",
-      "British Pharmacopoeia castor oil",
-      "pharma grade castor oil documentation"
-    ]
-  },
-  {
-    "id": "post-castor-oil-usp-nf-buyer-qualification",
-    "slug": "castor-oil-usp-nf-buyer-qualification",
-    "title": "Castor Oil USP-NF Buyer Qualification: Technical Guide",
-    "category": "Technical Guide",
-    "type": "T1",
-    "product_slug": "castor-oil-usp-nf",
-    "date": "2026-10-21",
-    "author": "Nagdev Products technical team",
-    "readTime": "12 min read",
-    "seoDescription": "Castor oil USP-NF buyer qualification guide. United States Pharmacopeia monograph criteria, chromatographic testing, and supplier qualification from Gujarat.",
-    "coverImage": "images/blog-covers/castor-oil-usp-nf-buyer-qualification-800w.webp",
-    "tags": [
-      "USP-NF castor oil monograph",
-      "pharmaceutical grade castor oil bulk",
-      "excipient castor oil supplier India"
-    ]
-  },
-  {
-    "id": "post-castor-oil-ph-eur-compliance-guide",
-    "slug": "castor-oil-ph-eur-compliance-guide",
-    "title": "Castor Oil Ph. Eur. Compliance Guide: Monograph Specs",
-    "category": "Technical Guide",
-    "type": "T1",
-    "product_slug": "castor-oil-ph-eur",
-    "date": "2026-10-23",
-    "author": "Nagdev Products technical team",
-    "readTime": "12 min read",
-    "seoDescription": "Castor oil Ph. Eur. compliance guide. European Pharmacopoeia Monograph 0051 criteria, GC-FID fatty acid composition, and qualification from Deodar, Gujarat.",
-    "coverImage": "images/blog-covers/castor-oil-ph-eur-compliance-guide-800w.webp",
-    "tags": [
-      "European Pharmacopoeia castor oil",
-      "Ph Eur Monograph 0051",
-      "refined castor oil Europe bulk"
-    ]
-  },
-  {
-    "id": "post-castor-oil-ip-buyer-qualification-guide",
-    "slug": "castor-oil-ip-buyer-qualification-guide",
-    "title": "Castor Oil IP Buyer Qualification Guide: Monograph Specs",
-    "category": "Technical Guide",
-    "type": "T1",
-    "product_slug": "castor-oil-ip",
-    "date": "2026-10-25",
-    "author": "Nagdev Products technical team",
-    "readTime": "12 min read",
-    "seoDescription": "Castor oil IP buyer qualification guide. Indian Pharmacopoeia compendial testing, domestic pharma supply, and quality documentation from Deodar, Gujarat.",
-    "coverImage": "images/blog-covers/castor-oil-ip-buyer-qualification-guide-800w.webp",
-    "tags": [
-      "Indian Pharmacopoeia castor oil",
-      "castor oil IP manufacturer Gujarat",
-      "pharma grade castor oil India"
-    ]
-  },
-  {
-    "id": "post-castor-oil-jp-import-specifications",
-    "slug": "castor-oil-jp-import-specifications",
-    "title": "Castor Oil JP Import Specifications: Compendial Supply",
-    "category": "Technical Guide",
-    "type": "T1",
-    "product_slug": "castor-oil-jp",
-    "date": "2026-10-27",
-    "author": "Nagdev Products technical team",
-    "readTime": "12 min read",
-    "seoDescription": "Castor oil JP import specifications. Japanese Pharmacopoeia standards, analytical testing criteria, export packing, and documentation from Deodar, Gujarat.",
-    "coverImage": "images/blog-covers/castor-oil-jp-import-specifications-800w.webp",
-    "tags": [
-      "Japanese Pharmacopoeia castor oil",
-      "castor oil JP grade export India",
-      "pharmaceutical grade castor oil Japan"
-    ]
-  },
-  {
-    "id": "post-cosmetic-grade-castor-oil-bulk-supply-guide",
-    "slug": "cosmetic-grade-castor-oil-bulk-supply-guide",
-    "title": "Cosmetic Grade Castor Oil Bulk Supply Guide: Formulation",
-    "category": "Technical Guide",
-    "type": "T1",
-    "product_slug": "cosmetic-grade-castor-oil",
-    "date": "2026-10-29",
-    "author": "Nagdev Products technical team",
-    "readTime": "14 min read",
-    "seoDescription": "Cosmetic grade castor oil bulk supply guide. Low-odor, clarified vegetable oil for lipsticks, color cosmetics, and lotions. Sourced from Deodar, Gujarat.",
-    "coverImage": "images/blog-covers/cosmetic-grade-castor-oil-bulk-supply-guide-800w.webp",
-    "tags": [
-      "cosmetic castor oil supplier Gujarat",
-      "bleached cosmetic castor oil",
-      "personal care castor oil bulk"
-    ]
-  },
-  {
-    "id": "post-commercial-castor-oil-for-industrial-lubricants",
-    "slug": "commercial-castor-oil-for-industrial-lubricants",
-    "title": "Commercial Castor Oil for Industrial Lubricants & Greases",
-    "category": "Technical Guide",
-    "type": "T2",
-    "product_slug": "commercial-castor-oil",
-    "date": "2026-11-02",
+    "date": "2026-12-07",
     "author": "Nagdev Products technical team",
     "readTime": "11 min read",
-    "seoDescription": "Commercial castor oil for industrial lubricants. Technical insights on boundary lubrication, natural lubricity, and grease formulation from Deodar, Gujarat.",
-    "coverImage": "images/blog-covers/commercial-castor-oil-for-industrial-lubricants-800w.webp",
+    "seoDescription": "FPD castor oil for polyol synthesis. Discover water degumming benefits, low phosphatide content, and hydroxyl consistency for polyurethane foams and resins.",
+    "coverImage": "images/blog-covers/fpd-castor-oil-for-polyurethane-polyol-synthesis-800w.webp",
     "tags": [
-      "industrial lubricant castor oil",
-      "castor oil grease manufacturing",
-      "raw castor oil bulk Gujarat"
-    ]
-  },
-  {
-    "id": "post-fsg-vs-ppg-castor-oil-specification-differences",
-    "slug": "fsg-vs-ppg-castor-oil-specification-differences",
-    "title": "FSG vs PPG Castor Oil Differences: Specs & Color",
-    "category": "Technical Guide",
-    "type": "T3",
-    "product_slug": "first-special-grade-castor-oil",
-    "date": "2026-11-09",
-    "author": "Nagdev Products technical team",
-    "readTime": "11 min read",
-    "seoDescription": "FSG vs PPG castor oil differences. Compare Lovibond color, free fatty acid limits, pressing methods, and industrial polyol selection from Gujarat.",
-    "coverImage": "images/blog-covers/fsg-vs-ppg-castor-oil-specification-differences-800w.webp",
-    "tags": [
-      "pale pressed vs first special grade",
-      "castor oil color comparison Lovibond",
-      "refined castor oil grades India"
-    ]
-  },
-  {
-    "id": "post-hydrogenated-castor-oil-in-lithium-grease-formulation",
-    "slug": "hydrogenated-castor-oil-in-lithium-grease-formulation",
-    "title": "Hydrogenated Castor Oil in Lithium Greases: Formulation",
-    "category": "Technical Guide",
-    "type": "T2",
-    "product_slug": "hydrogenated-castor-oil",
-    "date": "2026-11-16",
-    "author": "Nagdev Products technical team",
-    "readTime": "11 min read",
-    "seoDescription": "Hydrogenated castor oil in lithium greases. Explore soap formation mechanics, dropping point elevation, and high-temperature grease stability from Gujarat.",
-    "coverImage": "images/blog-covers/hydrogenated-castor-oil-in-lithium-grease-formulation-800w.webp",
-    "tags": [
-      "castor wax in grease manufacturing",
-      "lithium 12-hydroxystearate grease",
-      "HCO flakes bulk supplier India"
-    ]
-  },
-  {
-    "id": "post-north-gujarat-castor-belt-banaskantha-and-vav-tharad",
-    "slug": "north-gujarat-castor-belt-banaskantha-and-vav-tharad",
-    "title": "North Gujarat Castor Belt Sourcing: Banaskantha Hub",
-    "category": "Technical Guide",
-    "type": "T4",
-    "product_slug": "",
-    "date": "2026-11-23",
-    "author": "Nagdev Products technical team",
-    "readTime": "10 min read",
-    "seoDescription": "North Gujarat castor belt sourcing guide. Explore agricultural mandis, seed crushing advantages, and supply logistics from Deodar, Vav-Tharad district.",
-    "coverImage": "images/blog-covers/north-gujarat-castor-belt-banaskantha-and-vav-tharad-800w.webp",
-    "tags": [
-      "Banaskantha castor farming",
-      "Vav Tharad seed crushing plant",
-      "Gujarat castor oil mill Deodar"
+      "first pressed degummed castor oil",
+      "bio polyol castor oil feedstock",
+      "polyurethane prepolymer polyols"
     ]
   },
   {
@@ -366,21 +42,345 @@ window.NAGDEV_BLOG_POSTS = [
     ]
   },
   {
-    "id": "post-fpd-castor-oil-for-polyurethane-polyol-synthesis",
-    "slug": "fpd-castor-oil-for-polyurethane-polyol-synthesis",
-    "title": "FPD Castor Oil for Polyol Synthesis: Technical Specs",
+    "id": "post-north-gujarat-castor-belt-banaskantha-and-vav-tharad",
+    "slug": "north-gujarat-castor-belt-banaskantha-and-vav-tharad",
+    "title": "North Gujarat Castor Belt Sourcing: Banaskantha Hub",
+    "category": "Technical Guide",
+    "type": "T4",
+    "product_slug": "",
+    "date": "2026-11-23",
+    "author": "Nagdev Products technical team",
+    "readTime": "10 min read",
+    "seoDescription": "North Gujarat castor belt sourcing guide. Explore agricultural mandis, seed crushing advantages, and supply logistics from Deodar, Vav-Tharad district.",
+    "coverImage": "images/blog-covers/north-gujarat-castor-belt-banaskantha-and-vav-tharad-800w.webp",
+    "tags": [
+      "Banaskantha castor farming",
+      "Vav Tharad seed crushing plant",
+      "Gujarat castor oil mill Deodar"
+    ]
+  },
+  {
+    "id": "post-hydrogenated-castor-oil-in-lithium-grease-formulation",
+    "slug": "hydrogenated-castor-oil-in-lithium-grease-formulation",
+    "title": "Hydrogenated Castor Oil in Lithium Greases: Formulation",
     "category": "Technical Guide",
     "type": "T2",
-    "product_slug": "fpd-castor-oil",
-    "date": "2026-12-07",
+    "product_slug": "hydrogenated-castor-oil",
+    "date": "2026-11-16",
     "author": "Nagdev Products technical team",
     "readTime": "11 min read",
-    "seoDescription": "FPD castor oil for polyol synthesis. Discover water degumming benefits, low phosphatide content, and hydroxyl consistency for polyurethane foams and resins.",
-    "coverImage": "images/blog-covers/fpd-castor-oil-for-polyurethane-polyol-synthesis-800w.webp",
+    "seoDescription": "Hydrogenated castor oil in lithium greases. Explore soap formation mechanics, dropping point elevation, and high-temperature grease stability from Gujarat.",
+    "coverImage": "images/blog-covers/hydrogenated-castor-oil-in-lithium-grease-formulation-800w.webp",
     "tags": [
-      "first pressed degummed castor oil",
-      "bio polyol castor oil feedstock",
-      "polyurethane prepolymer polyols"
+      "castor wax in grease manufacturing",
+      "lithium 12-hydroxystearate grease",
+      "HCO flakes bulk supplier India"
+    ]
+  },
+  {
+    "id": "post-fsg-vs-ppg-castor-oil-specification-differences",
+    "slug": "fsg-vs-ppg-castor-oil-specification-differences",
+    "title": "FSG vs PPG Castor Oil Differences: Specs & Color",
+    "category": "Technical Guide",
+    "type": "T3",
+    "product_slug": "first-special-grade-castor-oil",
+    "date": "2026-11-09",
+    "author": "Nagdev Products technical team",
+    "readTime": "11 min read",
+    "seoDescription": "FSG vs PPG castor oil differences. Compare Lovibond color, free fatty acid limits, pressing methods, and industrial polyol selection from Gujarat.",
+    "coverImage": "images/blog-covers/fsg-vs-ppg-castor-oil-specification-differences-800w.webp",
+    "tags": [
+      "pale pressed vs first special grade",
+      "castor oil color comparison Lovibond",
+      "refined castor oil grades India"
+    ]
+  },
+  {
+    "id": "post-commercial-castor-oil-for-industrial-lubricants",
+    "slug": "commercial-castor-oil-for-industrial-lubricants",
+    "title": "Commercial Castor Oil for Industrial Lubricants & Greases",
+    "category": "Technical Guide",
+    "type": "T2",
+    "product_slug": "commercial-castor-oil",
+    "date": "2026-11-02",
+    "author": "Nagdev Products technical team",
+    "readTime": "11 min read",
+    "seoDescription": "Commercial castor oil for industrial lubricants. Technical insights on boundary lubrication, natural lubricity, and grease formulation from Deodar, Gujarat.",
+    "coverImage": "images/blog-covers/commercial-castor-oil-for-industrial-lubricants-800w.webp",
+    "tags": [
+      "industrial lubricant castor oil",
+      "castor oil grease manufacturing",
+      "raw castor oil bulk Gujarat"
+    ]
+  },
+  {
+    "id": "post-cosmetic-grade-castor-oil-bulk-supply-guide",
+    "slug": "cosmetic-grade-castor-oil-bulk-supply-guide",
+    "title": "Cosmetic Grade Castor Oil Bulk Supply Guide: Formulation",
+    "category": "Technical Guide",
+    "type": "T1",
+    "product_slug": "cosmetic-grade-castor-oil",
+    "date": "2026-10-29",
+    "author": "Nagdev Products technical team",
+    "readTime": "14 min read",
+    "seoDescription": "Cosmetic grade castor oil bulk supply guide. Low-odor, clarified vegetable oil for lipsticks, color cosmetics, and lotions. Sourced from Deodar, Gujarat.",
+    "coverImage": "images/blog-covers/cosmetic-grade-castor-oil-bulk-supply-guide-800w.webp",
+    "tags": [
+      "cosmetic castor oil supplier Gujarat",
+      "bleached cosmetic castor oil",
+      "personal care castor oil bulk"
+    ]
+  },
+  {
+    "id": "post-castor-oil-jp-import-specifications",
+    "slug": "castor-oil-jp-import-specifications",
+    "title": "Castor Oil JP Import Specifications: Compendial Supply",
+    "category": "Technical Guide",
+    "type": "T1",
+    "product_slug": "castor-oil-jp",
+    "date": "2026-10-27",
+    "author": "Nagdev Products technical team",
+    "readTime": "12 min read",
+    "seoDescription": "Castor oil JP import specifications. Japanese Pharmacopoeia standards, analytical testing criteria, export packing, and documentation from Deodar, Gujarat.",
+    "coverImage": "images/blog-covers/castor-oil-jp-import-specifications-800w.webp",
+    "tags": [
+      "Japanese Pharmacopoeia castor oil",
+      "castor oil JP grade export India",
+      "pharmaceutical grade castor oil Japan"
+    ]
+  },
+  {
+    "id": "post-castor-oil-ip-buyer-qualification-guide",
+    "slug": "castor-oil-ip-buyer-qualification-guide",
+    "title": "Castor Oil IP Buyer Qualification Guide: Monograph Specs",
+    "category": "Technical Guide",
+    "type": "T1",
+    "product_slug": "castor-oil-ip",
+    "date": "2026-10-25",
+    "author": "Nagdev Products technical team",
+    "readTime": "12 min read",
+    "seoDescription": "Castor oil IP buyer qualification guide. Indian Pharmacopoeia compendial testing, domestic pharma supply, and quality documentation from Deodar, Gujarat.",
+    "coverImage": "images/blog-covers/castor-oil-ip-buyer-qualification-guide-800w.webp",
+    "tags": [
+      "Indian Pharmacopoeia castor oil",
+      "castor oil IP manufacturer Gujarat",
+      "pharma grade castor oil India"
+    ]
+  },
+  {
+    "id": "post-castor-oil-ph-eur-compliance-guide",
+    "slug": "castor-oil-ph-eur-compliance-guide",
+    "title": "Castor Oil Ph. Eur. Compliance Guide: Monograph Specs",
+    "category": "Technical Guide",
+    "type": "T1",
+    "product_slug": "castor-oil-ph-eur",
+    "date": "2026-10-23",
+    "author": "Nagdev Products technical team",
+    "readTime": "12 min read",
+    "seoDescription": "Castor oil Ph. Eur. compliance guide. European Pharmacopoeia Monograph 0051 criteria, GC-FID fatty acid composition, and qualification from Deodar, Gujarat.",
+    "coverImage": "images/blog-covers/castor-oil-ph-eur-compliance-guide-800w.webp",
+    "tags": [
+      "European Pharmacopoeia castor oil",
+      "Ph Eur Monograph 0051",
+      "refined castor oil Europe bulk"
+    ]
+  },
+  {
+    "id": "post-castor-oil-usp-nf-buyer-qualification",
+    "slug": "castor-oil-usp-nf-buyer-qualification",
+    "title": "Castor Oil USP-NF Buyer Qualification: Technical Guide",
+    "category": "Technical Guide",
+    "type": "T1",
+    "product_slug": "castor-oil-usp-nf",
+    "date": "2026-10-21",
+    "author": "Nagdev Products technical team",
+    "readTime": "12 min read",
+    "seoDescription": "Castor oil USP-NF buyer qualification guide. United States Pharmacopeia monograph criteria, chromatographic testing, and supplier qualification from Gujarat.",
+    "coverImage": "images/blog-covers/castor-oil-usp-nf-buyer-qualification-800w.webp",
+    "tags": [
+      "USP-NF castor oil monograph",
+      "pharmaceutical grade castor oil bulk",
+      "excipient castor oil supplier India"
+    ]
+  },
+  {
+    "id": "post-castor-oil-bp-monograph-buyer-guide",
+    "slug": "castor-oil-bp-monograph-buyer-guide",
+    "title": "Castor Oil BP Monograph Buyer Guide: Quality Standards",
+    "category": "Technical Guide",
+    "type": "T1",
+    "product_slug": "castor-oil-bp93",
+    "date": "2026-10-19",
+    "author": "Nagdev Products technical team",
+    "readTime": "13 min read",
+    "seoDescription": "Castor oil BP monograph buyer guide. British Pharmacopoeia criteria, optical rotation, analytical testing, and qualification from our plant in Deodar, Gujarat.",
+    "coverImage": "images/blog-covers/castor-oil-bp-monograph-buyer-guide-800w.webp",
+    "tags": [
+      "castor oil BP specifications",
+      "British Pharmacopoeia castor oil",
+      "pharma grade castor oil documentation"
+    ]
+  },
+  {
+    "id": "post-cold-pressed-castor-oil-bulk-procurement",
+    "slug": "cold-pressed-castor-oil-bulk-procurement",
+    "title": "Cold Pressed Castor Oil Bulk Procurement & Technical Specs",
+    "category": "Technical Guide",
+    "type": "T1",
+    "product_slug": "cold-pressed-castor-oil",
+    "date": "2026-10-17",
+    "author": "Nagdev Products technical team",
+    "readTime": "15 min read",
+    "seoDescription": "Cold pressed castor oil bulk procurement from Gujarat. Virgin single-press mechanical extraction, low peroxide value, produced at our Deodar plant.",
+    "coverImage": "images/blog-covers/cold-pressed-castor-oil-bulk-procurement-800w.webp",
+    "tags": [
+      "virgin cold pressed castor oil Gujarat",
+      "cold pressed castor oil supplier",
+      "pure cold pressed castor oil bulk"
+    ]
+  },
+  {
+    "id": "post-pale-pressed-grade-castor-oil-buyer-guide",
+    "slug": "pale-pressed-grade-castor-oil-buyer-guide",
+    "title": "Pale Pressed Grade Castor Oil Buyer Guide: high quality",
+    "category": "Technical Guide",
+    "type": "T1",
+    "product_slug": "ppg-castor-oil",
+    "date": "2026-10-15",
+    "author": "Nagdev Products technical team",
+    "readTime": "15 min read",
+    "seoDescription": "Pale pressed grade castor oil buyer guide. high-grade, ultra-low color oil from Gujarat. Review specifications, packaging, and technical procurement.",
+    "coverImage": "images/blog-covers/pale-pressed-grade-castor-oil-buyer-guide-800w.webp",
+    "tags": [
+      "PPG castor oil supplier Gujarat",
+      "pale pressed castor oil specifications",
+      "high quality castor oil bulk"
+    ]
+  },
+  {
+    "id": "post-dco-fatty-acid-specifications-guide",
+    "slug": "dco-fatty-acid-specifications-guide",
+    "title": "DCO Fatty Acid Specifications Guide for Industrial Resins",
+    "category": "Technical Guide",
+    "type": "T1",
+    "product_slug": "dco-fatty-acid",
+    "date": "2026-10-13",
+    "author": "Nagdev Products technical team",
+    "readTime": "15 min read",
+    "seoDescription": "DCO fatty acid specifications guide. Discover distilled dehydrated castor oil fatty acid specs, conjugated dienes, and bulk supply from Gujarat.",
+    "coverImage": "images/blog-covers/dco-fatty-acid-specifications-guide-800w.webp",
+    "tags": [
+      "DCO-FA supplier Gujarat",
+      "dehydrated castor fatty acid specs",
+      "conjugated diene fatty acid"
+    ]
+  },
+  {
+    "id": "post-dehydrated-castor-oil-technical-guide",
+    "slug": "dehydrated-castor-oil-technical-guide",
+    "title": "Dehydrated Castor Oil Technical Guide: DCO Specs & Supply",
+    "category": "Technical Guide",
+    "type": "T1",
+    "product_slug": "dehydrated-castor-oil",
+    "date": "2026-10-11",
+    "author": "Nagdev Products technical team",
+    "readTime": "15 min read",
+    "seoDescription": "Dehydrated castor oil technical guide. Explore DCO manufacturing, conjugated double bond drying chemistry, viscosity grades, and bulk supply from Gujarat.",
+    "coverImage": "images/blog-covers/dehydrated-castor-oil-technical-guide-800w.webp",
+    "tags": [
+      "DCO supplier Gujarat",
+      "dehydrated castor oil specifications",
+      "conjugated drying oil"
+    ]
+  },
+  {
+    "id": "post-hydrogenated-castor-oil-bulk-supply-gujarat",
+    "slug": "hydrogenated-castor-oil-bulk-supply-gujarat",
+    "title": "Hydrogenated Castor Oil Bulk Supply Gujarat: Wax & Specs",
+    "category": "Technical Guide",
+    "type": "T1",
+    "product_slug": "hydrogenated-castor-oil",
+    "date": "2026-10-09",
+    "author": "Nagdev Products technical team",
+    "readTime": "15 min read",
+    "seoDescription": "Hydrogenated castor oil bulk supply Gujarat. High-melting castor wax flakes (drop point 85-88\u00b0C) produced at our Deodar plant for greases and coatings.",
+    "coverImage": "images/blog-covers/hydrogenated-castor-oil-bulk-supply-gujarat-800w.webp",
+    "tags": [
+      "castor wax supplier Gujarat",
+      "HCO flakes bulk supply",
+      "hydrogenated castor oil specifications"
+    ]
+  },
+  {
+    "id": "post-castor-cake-fertilizer-bulk-supply-gujarat",
+    "slug": "castor-cake-fertilizer-bulk-supply-gujarat",
+    "title": "Castor Cake Fertilizer Bulk Supply Gujarat: Specs",
+    "category": "Technical Guide",
+    "type": "T1",
+    "product_slug": "castor-cake",
+    "date": "2026-10-07",
+    "author": "Nagdev Products technical team",
+    "readTime": "14 min read",
+    "seoDescription": "Castor cake fertilizer bulk supply Gujarat. High-nitrogen organic expeller meal produced at our Deodar plant for commercial farm soil fertility.",
+    "coverImage": "images/blog-covers/castor-cake-fertilizer-bulk-supply-gujarat-800w.webp",
+    "tags": [
+      "castor de-oiled cake supplier",
+      "organic castor meal bulk supply",
+      "castor cake fertilizer Deodar"
+    ]
+  },
+  {
+    "id": "post-first-pressed-degummed-castor-oil-guide",
+    "slug": "first-pressed-degummed-castor-oil-guide",
+    "title": "First Pressed Degummed Castor Oil Guide: Specs & Sourcing",
+    "category": "Technical Guide",
+    "type": "T1",
+    "product_slug": "fpd-castor-oil",
+    "date": "2026-10-05",
+    "author": "Nagdev Products technical team",
+    "readTime": "14 min read",
+    "seoDescription": "First pressed degummed castor oil guide. Learn about FPD specs, water degumming, and bulk procurement from Nagdev Products crushing plant in Gujarat.",
+    "coverImage": "images/blog-covers/first-pressed-degummed-castor-oil-guide-800w.webp",
+    "tags": [
+      "FPD castor oil supplier Gujarat",
+      "degummed castor oil specifications",
+      "water degummed castor oil"
+    ]
+  },
+  {
+    "id": "post-fsg-castor-oil-specifications-bulk-supply",
+    "slug": "fsg-castor-oil-specifications-bulk-supply",
+    "title": "FSG Castor Oil Specifications and Bulk Supply from Gujarat",
+    "category": "Technical Guide",
+    "type": "T1",
+    "product_slug": "first-special-grade-castor-oil",
+    "date": "2026-10-03",
+    "author": "Nagdev Products technical team",
+    "readTime": "14 min read",
+    "seoDescription": "FSG castor oil specifications and bulk supply from Gujarat. Refined, bleached first special grade oil produced at our Deodar plant for commercial buyers.",
+    "coverImage": "images/blog-covers/fsg-castor-oil-specifications-bulk-supply-800w.webp",
+    "tags": [
+      "first special grade castor oil Gujarat",
+      "refined castor oil FSG supplier",
+      "BSS castor oil bulk supply"
+    ]
+  },
+  {
+    "id": "post-commercial-castor-oil-supplier-gujarat",
+    "slug": "commercial-castor-oil-supplier-gujarat",
+    "title": "Commercial Castor Oil Supplier in Gujarat: Specs & Supply",
+    "category": "Technical Guide",
+    "type": "T1",
+    "product_slug": "commercial-castor-oil",
+    "date": "2026-10-01",
+    "author": "Nagdev Products technical team",
+    "readTime": "15 min read",
+    "seoDescription": "Commercial castor oil supplier in Gujarat. Nagdev Products operates a 50 TPD crushing plant in Deodar, supplying unrefined oil for industrial applications.",
+    "coverImage": "images/blog-covers/commercial-castor-oil-supplier-gujarat-800w.webp",
+    "tags": [
+      "bulk commercial castor oil Gujarat",
+      "industrial castor oil Deodar",
+      "unrefined castor oil supplier"
     ]
   }
 ];

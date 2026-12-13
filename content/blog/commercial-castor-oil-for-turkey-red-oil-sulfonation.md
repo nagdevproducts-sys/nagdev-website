@@ -59,7 +59,9 @@ Nagdev Products delivers commercial castor oil crushed directly from North Gujar
 
 ## Sourcing and Regional Supply from Deodar
 
-Nagdev Products manufactures commercial castor oil at our production installation located at Survey No. 301 P-2, Jada-Kotarwada Road, Village Sardarpura, Post Ravel, Taluka Deodar, District Vav-Tharad, Gujarat 385330. Sourcing whole seeds directly from North Gujarat's castor belt (Banaskantha and Vav-Tharad region), our 50 TPD seed crushing capacity operates under direct process controls to maintain physical and chemical consistency.
+Nagdev Products manufactures commercial castor oil at our production installation located at Survey No. 301 P-2, Jada-Kotarwada Road, Village Sardarpura, Post Ravel, Taluka Deodar, District Vav-Tharad, Gujarat 385330.
+
+Sourcing whole seeds directly from North Gujarat's castor belt (Banaskantha and Vav-Tharad region), our 50 TPD seed crushing capacity operates under direct process controls to maintain physical and chemical consistency.
 
 Our distribution infrastructure services industrial textile and chemical auxiliary manufacturers across multiple industrial belts:
 

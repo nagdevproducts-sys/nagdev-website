@@ -40,7 +40,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install beautifulsoup4 pyyaml pytest requests pillow markdown-it-py
+          pip install beautifulsoup4 pyyaml pytest requests pillow markdown-it-py pymupdf
 
       - name: Execute Blog Engine & Publication Gate
         id: blog_step
@@ -77,7 +77,7 @@ jobs:
             gh issue create \
               --title "🚨 Blog Publish Gate Failed: Claims Linter Violations" \
               --body "### Claims Linter Failure Log"$'\n\n'"`cat claims_lint.log`" \
-              --label "blog-failure"
+              --label "seo-alert"
             exit 1
           fi
           cat claims_lint.log
@@ -98,24 +98,25 @@ jobs:
         if: ${{ github.event.inputs.dry_run != 'true' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
         run: |
-          # Identify new or modified rendered posts
-          NEW_FILES=$(git status --porcelain blog/*.html | awk '{print $2}')
-
-          if [ -z "$NEW_FILES" ]; then
-            echo "No new blog posts scheduled for release this cycle."
+          CHANGED_FILES=$(git status --porcelain blog/ blog.html index.html js/blog-data.js sitemap.xml llms.txt seo/keywords.csv images/blog-covers/)
+          if [ -z "$CHANGED_FILES" ]; then
+            echo "No new blog posts or updates scheduled for release this cycle."
             python scripts/publish_automation.py --check-queue
             exit 0
           fi
 
-          echo "Found new post files to publish:"
-          echo "$NEW_FILES"
+          NEW_FILES=$(git status --porcelain blog/*.html | awk '{print $2}')
 
-          # Extract week and title for commit message
-          FIRST_NEW=$(echo "$NEW_FILES" | head -n 1)
-          SLUG=$(basename "$FIRST_NEW" .html)
+          if [ -n "$NEW_FILES" ]; then
+            echo "Found new/updated post files to publish:"
+            echo "$NEW_FILES"
 
-          POST_INFO=$(python - << EOF
+            FIRST_NEW=$(echo "$NEW_FILES" | head -n 1)
+            SLUG=$(basename "$FIRST_NEW" .html)
+
+            POST_INFO=$(python - << EOF
           import csv
           slug = "$SLUG"
           week = "N"
@@ -131,23 +132,31 @@ jobs:
               pass
           print(f"{week}|{title}")
           EOF
-          )
+            )
 
-          WEEK=$(echo "$POST_INFO" | cut -d'|' -f1)
-          TITLE=$(echo "$POST_INFO" | cut -d'|' -f2-)
-          COMMIT_MSG="feat(blog): publish week $WEEK post: $TITLE"
+            WEEK=$(echo "$POST_INFO" | cut -d'|' -f1)
+            TITLE=$(echo "$POST_INFO" | cut -d'|' -f2-)
+            COMMIT_MSG="feat(blog): publish week $WEEK post: $TITLE"
+          else
+            COMMIT_MSG="chore(blog): refresh blog index and metadata"
+          fi
           echo "Commit message: $COMMIT_MSG"
 
           # Git configuration
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          git add blog/ index.html js/blog-data.js sitemap.xml blog/rss.xml llms.txt seo/keywords.csv images/blog-covers/
+          git add blog/ blog.html index.html js/blog-data.js sitemap.xml llms.txt seo/keywords.csv images/blog-covers/
           git commit -m "$COMMIT_MSG"
           git push origin main
 
-          # Post-deployment automation: await HTTP 200, ping search engines, open social pack & check queue
+          if [ -n "$VERCEL_DEPLOY_HOOK" ]; then
+            echo "Triggering VERCEL_DEPLOY_HOOK..."
+            curl -s -X POST "$VERCEL_DEPLOY_HOOK" || true
+          fi
+
+          # Post-deployment automation: await HTTP 200 across due posts, verify schemas, ping IndexNow & check queue
           echo "Waiting 30 seconds for Vercel production deployment..."
           sleep 30
 
-          python scripts/publish_automation.py --post-slug "$SLUG" --verify-url --ping --social-pack --check-queue || echo "Publish automation warnings handled gracefully."
+          python scripts/publish_automation.py --verify-due --ping

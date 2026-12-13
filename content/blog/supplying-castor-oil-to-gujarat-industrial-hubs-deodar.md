@@ -29,7 +29,9 @@ faqs:
 
 Gujarat represents the chemical, petrochemical, and pharmaceutical capital of India, housing more than a third of the nation's chemical manufacturing capacity. Across industrial estates managed by the Gujarat Industrial Development Corporation (GIDC), hundreds of synthesis plants produce alkyd resins, polyurethane foams, textile auxiliaries, performance lubricants, and personal care formulations. For plant managers and chemical procurement heads, maintaining reliable, just-in-time raw material supply lines is vital to keeping reactors operating continuously. In this distribution report, we analyze the logistics infrastructure, transit corridors, and fleet management involved in supplying castor oil Gujarat industrial hubs from our manufacturing base in Deodar.
 
-Located in North Gujarat's castor belt (Banaskantha and Vav-Tharad region), Nagdev Products operates an integrated seed crushing and refining facility situated at Survey No. 301 P-2, Jada-Kotarwada Road, Village Sardarpura, Post Ravel, Taluka Deodar, District Vav-Tharad, Gujarat 385330. With an authorized 50 TPD seed crushing capacity, our plant serves as a vital upstream oleochemical source for downstream factories across the state.
+Nagdev Products operates an integrated seed crushing and refining facility situated at Survey No. 301 P-2, Jada-Kotarwada Road, Village Sardarpura, Post Ravel, Taluka Deodar, District Vav-Tharad, Gujarat 385330.
+
+Sourcing whole castor seeds from North Gujarat's castor belt (Banaskantha and Vav-Tharad region), our authorized 50 TPD seed crushing capacity serves as an upstream oleochemical source for downstream factories across the state.
 
 {{mid_cta}}
 
@@ -55,7 +57,7 @@ To ensure that refined vegetable oils and oleochemical derivatives arrive at cus
 
 Supply chain disruptions—such as sudden agricultural mandi strikes, regional transport bottlenecks, or seasonal seed shortages—can halt chemical plant production lines. By sourcing directly from an integrated crushing mill in Deodar, Gujarat buyers gain substantial supply security:
 
-- **Local Seed Buffer**: Our continuous crushing operations draw seeds from surrounding agricultural mandis, insulating our production schedules from seed transport interruptions.
+- **Local Seed Buffer**: Our continuous crushing operations draw seeds from surrounding agricultural mandis, insulating our crushing schedules against seed transport delays.
 - **Finished Goods Warehousing**: We maintain buffer stocks of Commercial Castor Oil, First Special Grade (FSG), and Castor Cake at our Deodar works for immediate dispatch.
 - **Customized Delivery Schedules**: We arrange staggered weekly or bi-weekly dispatches aligned with customer reactor charging cycles, minimizing on-site raw material holding costs for buyers.
 

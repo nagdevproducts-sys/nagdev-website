@@ -30,20 +30,26 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install beautifulsoup4 pyyaml pytest requests pillow markdown-it-py
+          pip install beautifulsoup4 pyyaml pytest requests pillow markdown-it-py pymupdf
 
       - name: Run Blog Engine (Compile Due Posts)
         run: |
           python scripts/build_blog.py
 
+      - name: Run Claims Linter & Regression Tests
+        run: |
+          python scripts/claims_lint.py
+          python -m pytest tests/
+
       - name: Commit and Push Newly Due Blog Posts
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if [ -n "$(git status --porcelain)" ]; then
+          CHANGED=$(git status --porcelain blog/ sitemap.xml index.html blog.html js/blog-data.js llms.txt seo/keywords.csv images/blog-covers/)
+          if [ -n "$CHANGED" ]; then
             echo "New blog posts or generated assets detected. Committing and pushing to main..."
-            git add blog/ sitemap.xml index.html blog.html js/blog-data.js llms.txt seo/ images/blog-covers/
-            git commit -m "Auto-publish scheduled blog post(s) [skip ci]"
+            git add blog/ sitemap.xml index.html blog.html js/blog-data.js llms.txt seo/keywords.csv images/blog-covers/
+            git commit -m "feat(blog): auto-publish scheduled blog post(s)"
             git push origin main
             echo "Successfully pushed to main! Vercel production build triggered."
           else

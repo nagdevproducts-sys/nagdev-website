@@ -27,7 +27,7 @@ faqs:
 
 ## Natural Plant Nutrients and Expeller By-Product Chemistry
 
-In commercial agriculture, horticultural plantation management, and organic soil amendment manufacturing, natural plant meals serve as vital soil conditioners. Produced during the mechanical crushing of castor seeds, de-oiled castor cake (often referred to as castor meal or castor pomace) is widely valued for its high organic carbon content and balanced macronutrient distribution. In this technical bulletin, we examine the official castor cake fertilizer specifications NPK, residual oil levels, and quality testing parameters for bulk agricultural buyers.
+In commercial agriculture, horticultural plantation management, and organic soil amendment manufacturing, natural plant meals serve as vital soil conditioners. Produced during the mechanical crushing of castor seeds, de-oiled castor cake (often referred to as castor pomace) is widely valued for its high organic carbon content and balanced macronutrient distribution. In this technical bulletin, we examine the official castor cake fertilizer specifications NPK, residual oil levels, and quality testing parameters for bulk agricultural buyers.
 
 Unlike synthetic chemical fertilizers that release highly soluble mineral salts rapidly into soil pore water, organic castor cake functions as a slow-release organic nutrient source. The nitrogen is bound organically within plant proteins, requiring biological decomposition to mineralize into plant-available ammonium and nitrate forms. This gradual decomposition profile provides steady nutrient availability across the crop vegetative cycle while conditioning soil physical texture.
 
@@ -55,16 +55,18 @@ To preserve nutrient content and prevent biological degradation during warehouse
    - **50 kg Woven HDPE Bags**: Laminated or unlined woven polypropylene sacks designed for manual handling, retail agricultural distribution, and palletized stacking.
    - **1,000 kg Jumbo Bags (FIBC)**: Heavy-duty bulk bags equipped with top filling spouts and bottom discharge chutes, well-suited for commercial fertilizer blenders.
    - **Loose Bulk Truckloads**: Open-top or tarped tipper trucks for direct transport to regional compost blending facilities.
-2. **Moisture and Ventilation**: Castor cake must be stored in well-ventilated, dry warehouses on raised wooden or plastic pallets. Avoiding moisture ingress prevents fungal growth and ensures free-flowing application through mechanical broadcast spreaders.
+2. **Moisture and Ventilation**: Castor cake must be stored in well-ventilated, dry warehouses on raised wooden or plastic pallets. Avoiding moisture ingress protects stored cake quality and ensures free-flowing application through mechanical broadcast spreaders.
 3. **Animal Safety Precaution**: Because castor seeds naturally contain ricin, castor cake is strictly non-edible and must never be used as livestock feed. Storage areas must be kept secure from cattle and domestic animals.
 
 ## Sourcing and Regional Agricultural Distribution from Deodar
 
-Nagdev Products manufactures castor cake at our processing complex situated at Survey No. 301 P-2, Jada-Kotarwada Road, Village Sardarpura, Post Ravel, Taluka Deodar, District Vav-Tharad, Gujarat 385330. Operating our plant with an authorized 50 TPD seed crushing capacity, our expellers crush high-grade castor seeds sourced from North Gujarat's castor belt (Banaskantha and Vav-Tharad region).
+Nagdev Products manufactures castor cake at our processing complex situated at Survey No. 301 P-2, Jada-Kotarwada Road, Village Sardarpura, Post Ravel, Taluka Deodar, District Vav-Tharad, Gujarat 385330.
+
+With an authorized 50 TPD seed crushing capacity, our expellers process high-grade castor seeds sourced from North Gujarat's castor belt (Banaskantha and Vav-Tharad region).
 
 Our distribution infrastructure services agricultural cooperatives and fertilizer blenders across major farming regions:
 
-- **Gujarat Agricultural Markets**: Prompt dispatches supply agricultural cooperatives, banana and sugarcane growers, and organic fertilizer distributors across Banaskantha, Mehsana, Sabarkantha, Saurashtra, and South Gujarat.
+- **Gujarat Agricultural Markets**: Prompt dispatches supply agricultural cooperatives, banana and sugarcane growers, and organic fertilizer distributors across Vav-Tharad, Mehsana, Sabarkantha, Saurashtra, and South Gujarat.
 - **Interstate Farm Logistics**: Regular road freight connects Deodar to agricultural markets and plantation buyers in Rajasthan, Maharashtra, Madhya Pradesh, and Punjab.
 - **Export Seaports**: Export enquiries welcome. Proximity to Mundra Port and Deendayal Port (Kandla) allows containerized export shipments of 50 kg bags or jumbo sacks to overseas agricultural markets.
 

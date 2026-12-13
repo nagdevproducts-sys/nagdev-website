@@ -57,11 +57,13 @@ When maintained under clean, dry, ventilated warehouse conditions, castor cake d
 
 ## Sourcing and Regional Infrastructure in Deodar
 
-Nagdev Products produces castor cake at our integrated processing facility located at Survey No. 301 P-2, Jada-Kotarwada Road, Village Sardarpura, Post Ravel, Taluka Deodar, District Vav-Tharad, Gujarat 385330. Drawing whole seeds directly from North Gujarat's castor belt (Banaskantha and Vav-Tharad region), our 50 TPD seed crushing capacity operates dedicated expelling lines under strict quality control.
+Nagdev Products produces castor cake at our integrated processing facility located at Survey No. 301 P-2, Jada-Kotarwada Road, Village Sardarpura, Post Ravel, Taluka Deodar, District Vav-Tharad, Gujarat 385330.
+
+Drawing whole seeds directly from North Gujarat's castor belt (Banaskantha and Vav-Tharad region), our 50 TPD seed crushing capacity operates dedicated expelling lines under strict quality control.
 
 Our logistics infrastructure supports agricultural cooperatives and fertilizer distributors across major agricultural belts:
 
-- **Gujarat Agricultural Belts**: Swift truckload deliveries supply farming cooperatives, banana plantations, and sugarcane growers across Banaskantha, Mehsana, Sabarkantha, Saurashtra, and Central Gujarat.
+- **Gujarat Agricultural Belts**: Swift truckload deliveries supply farming cooperatives, banana plantations, and sugarcane growers across Vav-Tharad, Mehsana, Sabarkantha, Saurashtra, and Central Gujarat.
 - **Interstate Agricultural Supply**: Regular road logistics connect our Deodar mill to farm supply networks in Rajasthan, Maharashtra, Madhya Pradesh, and Punjab.
 - **Export Seaports**: Export enquiries welcome. Proximity to Mundra Port and Deendayal Port (Kandla) allows containerized export dispatches of palletized 50 kg bags or jumbo sacks to overseas farming markets.
 

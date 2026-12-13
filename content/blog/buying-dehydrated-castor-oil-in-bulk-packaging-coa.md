@@ -25,7 +25,7 @@ faqs:
     a: "Bulk road tankers and drum trucks typically reach industrial parks in Ahmedabad, Vadodara, and Ankleshwar via Gujarat highway freight corridors of dispatch."
 ---
 
-## Commercial Procurement Essentials for Dehydrated Castor Oil
+## Commercial Procurement Criteria for Dehydrated Castor Oil
 
 In the alkyd resin, printing ink, and industrial paint manufacturing sectors, dehydrated castor oil (DCO) serves as a primary renewable drying oil. Because catalytic dehydration alters the molecular architecture of castor oil—converting secondary hydroxyl groups into conjugated and non-conjugated double bonds—procurement managers must apply rigorous quality verification standards. In this practical procurement guide, we examine the vital criteria for buying dehydrated castor oil in bulk, reviewing analytical Certificates of Analysis (COA), viscosity grades, and container protection.
 
@@ -59,7 +59,9 @@ To protect DCO from atmospheric oxygen and pre-polymerization during warehouse s
 
 ## Sourcing and Regional Infrastructure in Deodar
 
-Nagdev Products manufactures dehydrated castor oil at our chemical processing installation situated at Survey No. 301 P-2, Jada-Kotarwada Road, Village Sardarpura, Post Ravel, Taluka Deodar, District Vav-Tharad, Gujarat 385330. Sourcing virgin castor oil derived from North Gujarat's castor belt (Banaskantha and Vav-Tharad region) through our 50 TPD seed crushing capacity, our integrated operations provide end-to-end quality control from raw bean expelling through dehydration and refining.
+Nagdev Products manufactures dehydrated castor oil at our chemical processing installation situated at Survey No. 301 P-2, Jada-Kotarwada Road, Village Sardarpura, Post Ravel, Taluka Deodar, District Vav-Tharad, Gujarat 385330.
+
+Sourcing virgin castor oil derived from North Gujarat's castor belt (Banaskantha and Vav-Tharad region) through our 50 TPD seed crushing capacity, our integrated operations provide end-to-end quality control from raw bean expelling through dehydration and refining.
 
 Our distribution infrastructure services domestic and international resin synthesizers:
 

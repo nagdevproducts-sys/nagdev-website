@@ -26,7 +26,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install beautifulsoup4 lxml requests
+          pip install beautifulsoup4 lxml requests pymupdf
 
       - name: Validate CSV and Generate Market Insights Page
         id: generator

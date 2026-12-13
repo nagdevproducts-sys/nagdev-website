@@ -29,7 +29,11 @@ def test_drafts_not_in_deploy():
     assert "content/" in lines, ".vercelignore must explicitly contain 'content/'"
 
 def test_future_posts_not_published():
-    """Verify that future scheduled posts (Weeks 1-26) are not published in production assets."""
+    """Verify that future scheduled posts (publish_date > now IST) are not published in production assets."""
+    from datetime import datetime, timezone, timedelta
+    ist = timezone(timedelta(hours=5, minutes=30))
+    now_ist = datetime.now(ist)
+
     # Read sitemap
     sitemap_path = REPO_ROOT / "sitemap.xml"
     sitemap_text = sitemap_path.read_text(encoding="utf-8")
@@ -42,12 +46,14 @@ def test_future_posts_not_published():
     blog_data_path = REPO_ROOT / "js" / "blog-data.js"
     blog_data_text = blog_data_path.read_text(encoding="utf-8")
     
-    # Check truly future written posts (scheduled after 2026-11-23)
-    future_sample_slugs = [
-        "buying-dehydrated-castor-oil-in-bulk-packaging-coa",
-        "castor-seed-harvest-drying-storage-gujarat",
-        "selling-castor-seed-to-crushing-plant-deodar"
-    ]
+    # Dynamically identify all written posts scheduled strictly in the future
+    cal_path = REPO_ROOT / "seo" / "blog" / "calendar.csv"
+    future_sample_slugs = []
+    with open(cal_path, "r", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            pub_dt = datetime.fromisoformat(row["publish_date"].strip())
+            if pub_dt > now_ist and row.get("written", "N").strip().upper() == "Y":
+                future_sample_slugs.append(row["slug"])
     
     for slug in future_sample_slugs:
         # Must NOT exist as HTML in blog/

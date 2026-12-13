@@ -39,9 +39,14 @@ IST = timezone(timedelta(hours=5, minutes=30))
 FONTS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts')
 
 def get_build_version():
-    """Retrieve git short SHA for cache-busting asset query strings."""
+    """Retrieve short git SHA of latest frontend asset change for deterministic cache-busting."""
     try:
         import subprocess
+        sha = subprocess.check_output(
+            ['git', 'log', '-n', '1', '--pretty=format:%h', '--', 'css/', 'js/site.min.js', 'js/blog.min.js', 'js/analytics.js']
+        ).decode().strip()
+        if sha:
+            return sha
         sha = subprocess.check_output(['git', 'rev-parse', '--short', 'HEAD']).decode().strip()
         if sha:
             return sha
@@ -1177,7 +1182,8 @@ def update_rss(published_posts):
       <pubDate>{pub_rfc}</pubDate>
       <description>{desc}</description>
     </item>""")
-        
+
+    last_build_dt = parse_ist(published_posts[0]['publish_date']) if published_posts else datetime.now(IST)
     rss_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
@@ -1186,7 +1192,7 @@ def update_rss(published_posts):
     <description>Technical guides, specifications, and buyer resources on castor oil and oleochemical derivatives from Nagdev Products.</description>
     <language>en</language>
     <atom:link href="https://www.nagdevproducts.com/blog/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>{datetime.now(IST).strftime('%a, %d %b %Y %H:%M:%S +0530')}</lastBuildDate>
+    <lastBuildDate>{last_build_dt.strftime('%a, %d %b %Y %H:%M:%S +0530')}</lastBuildDate>
 {''.join(items)}
   </channel>
 </rss>
@@ -1416,6 +1422,9 @@ def main():
             published_posts.append(p)
         else:
             future_posts.append(p)
+
+    # Display published posts newest-first across homepage, /blog index, RSS, and sidebar
+    published_posts.sort(key=lambda x: parse_ist(x['publish_date']), reverse=True)
             
     print(f"\nPublishing Status:")
     print(f"  Eligible to publish now: {len(published_posts)}")

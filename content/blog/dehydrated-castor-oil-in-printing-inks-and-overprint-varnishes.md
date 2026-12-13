@@ -29,7 +29,7 @@ faqs:
 
 In the printing ink and graphic arts manufacturing industry, high-speed sheet-fed offset, web lithographic, and overprint varnish systems require binder fluids that dry rapidly, wet carbon black and color pigments thoroughly, and yield hard, scratch-resistant print films. While traditional formulations relied heavily on linseed oil or mineral ink oils, modern graphic arts chemists increasingly specify dehydrated castor oil (DCO). In this technical guide, we evaluate the polymerization mechanisms and performance advantages of utilizing dehydrated castor oil in printing inks and overprint varnishes.
 
-Dehydrated castor oil is produced by the catalytic chemical removal of the hydroxyl group and an adjacent hydrogen atom from the ricinoleic acid chains of pure castor oil. This dehydration process generates a mixture of conjugated (9,11-octadecadienoic acid) and non-conjugated (9,12-octadecadienoic acid) diene isomers. When formulating dehydrated castor oil in printing inks, the conjugated diene fraction (approximately thirty percent of total unsaturation) is the decisive performance driver.
+Dehydrated castor oil results from the catalytic chemical removal of the hydroxyl group and an adjacent hydrogen atom along the triglyceride fatty chains of castor oil. This dehydration process generates a mixture of conjugated (9,11-octadecadienoic acid) and non-conjugated (9,12-octadecadienoic acid) diene isomers. When formulating dehydrated castor oil in printing inks, the conjugated diene fraction (approximately thirty percent of total unsaturation) is the decisive performance driver.
 
 Unlike the unconjugated methylene-interrupted double bonds found in linseed oil (-CH=CH-CH2-CH=CH-), conjugated double bonds (-CH=CH-CH=CH-) are separated by a single carbon-carbon bond. This spatial arrangement allows electron resonance across the diene system, vastly lowering the activation energy required for oxidative crosslinking. When printing ink films are transferred onto paper or folding boxboard substrates, DCO reacts rapidly with atmospheric oxygen via Diels-Alder addition mechanisms, setting up into a non-tacky film within minutes and dramatically shortening press turnaround times.
 
@@ -58,7 +58,9 @@ Nagdev Products manufactures dehydrated castor oil under precise thermal and cat
 
 ## Sourcing and Regional Supply from Deodar
 
-Nagdev Products manufactures dehydrated castor oil at our chemical processing installation located at Survey No. 301 P-2, Jada-Kotarwada Road, Village Sardarpura, Post Ravel, Taluka Deodar, District Vav-Tharad, Gujarat 385330. Sourcing virgin castor oil derived from North Gujarat's castor belt (Banaskantha and Vav-Tharad region) through our 50 TPD seed crushing capacity, our integrated operations provide end-to-end quality control from raw bean expelling through dehydration and refining.
+Nagdev Products manufactures dehydrated castor oil at our chemical processing installation located at Survey No. 301 P-2, Jada-Kotarwada Road, Village Sardarpura, Post Ravel, Taluka Deodar, District Vav-Tharad, Gujarat 385330.
+
+Sourcing virgin castor oil derived from North Gujarat's castor belt (Banaskantha and Vav-Tharad region) through our 50 TPD seed crushing capacity, our integrated operations provide end-to-end quality control from raw bean expelling through dehydration and refining.
 
 Our distribution infrastructure services ink and varnish manufacturers across key graphic arts clusters:
 

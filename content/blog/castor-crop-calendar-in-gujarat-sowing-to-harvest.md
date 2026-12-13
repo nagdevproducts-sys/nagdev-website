@@ -11,7 +11,7 @@ secondary_keywords:
   - castor harvest months India
   - Banaskantha castor crop cycle
 lang: en
-in_brief: "Examine the agricultural cycle outlined in this castor crop calendar in Gujarat. Operating our crushing facility at Deodar in North Gujarat, Nagdev Products tracks kharif sowing, spike maturation, and multi-pick harvesting across Banaskantha to ensure consistent, fresh seed crushing year-round."
+in_brief: "Examine the agricultural cycle outlined in this castor crop calendar in Gujarat. Operating our crushing facility in North Gujarat, Nagdev Products tracks kharif sowing, spike maturation, and multi-pick harvesting across the seed-growing belt to maintain consistent, fresh seed crushing year-round."
 faqs:
   - q: "When does the castor crop sowing season begin in Gujarat?"
     a: "Sowing typically begins with the arrival of the southwest kharif monsoon rains between July and August, continuing into early September."

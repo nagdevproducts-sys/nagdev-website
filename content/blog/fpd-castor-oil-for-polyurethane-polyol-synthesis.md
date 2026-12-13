@@ -63,7 +63,9 @@ Nagdev Products provides FPD castor oil processed directly from pristine expelle
 
 ## Sourcing and Regional Infrastructure in Deodar
 
-Nagdev Products produces First Pressed Degummed castor oil at our manufacturing facility located at Survey No. 301 P-2, Jada-Kotarwada Road, Village Sardarpura, Post Ravel, Taluka Deodar, District Vav-Tharad, Gujarat 385330. Drawing whole seeds directly from North Gujarat's castor belt (Banaskantha and Vav-Tharad region), our 50 TPD seed crushing capacity operates integrated expelling and degumming lines under strict laboratory supervision.
+Nagdev Products produces First Pressed Degummed castor oil at our manufacturing facility located at Survey No. 301 P-2, Jada-Kotarwada Road, Village Sardarpura, Post Ravel, Taluka Deodar, District Vav-Tharad, Gujarat 385330.
+
+Drawing whole seeds directly from North Gujarat's castor belt (Banaskantha and Vav-Tharad region), our 50 TPD seed crushing capacity operates integrated expelling and degumming lines under strict laboratory supervision.
 
 Our logistics desk coordinates scheduled bulk shipments:
 

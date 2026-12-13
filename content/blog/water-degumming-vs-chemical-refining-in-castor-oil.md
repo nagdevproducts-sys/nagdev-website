@@ -60,7 +60,9 @@ The choice between FPD and FSG depends entirely on the sensitivity of the downst
 
 ## Sourcing and Regional Infrastructure in Deodar
 
-Nagdev Products manufactures both First Pressed Degummed and First Special Grade castor oil at our processing complex situated at Survey No. 301 P-2, Jada-Kotarwada Road, Village Sardarpura, Post Ravel, Taluka Deodar, District Vav-Tharad, Gujarat 385330. Sourcing whole seeds directly from North Gujarat's castor belt (Banaskantha and Vav-Tharad region), our 50 TPD seed crushing capacity operates integrated expelling, degumming, and chemical refining lines under strict laboratory supervision.
+Nagdev Products manufactures both First Pressed Degummed and First Special Grade castor oil at our processing complex situated at Survey No. 301 P-2, Jada-Kotarwada Road, Village Sardarpura, Post Ravel, Taluka Deodar, District Vav-Tharad, Gujarat 385330.
+
+Sourcing whole seeds directly from North Gujarat's castor belt (Banaskantha and Vav-Tharad region), our 50 TPD seed crushing capacity operates integrated expelling, degumming, and chemical refining lines under strict laboratory supervision.
 
 Our distribution infrastructure services domestic and international chemical formulators:
 

@@ -60,7 +60,9 @@ Nagdev Products manufactures dehydrated castor oil fatty acid through controlled
 
 ## Sourcing and Regional Supply from Deodar
 
-Nagdev Products manufactures DCO fatty acid at our chemical processing installation situated at Survey No. 301 P-2, Jada-Kotarwada Road, Village Sardarpura, Post Ravel, Taluka Deodar, District Vav-Tharad, Gujarat 385330. Sourcing virgin castor oil derived from North Gujarat's castor belt (Banaskantha and Vav-Tharad region) through our 50 TPD seed crushing capacity, our integrated operations provide end-to-end quality control from raw bean expelling through dehydration and fatty acid fractionation.
+Nagdev Products manufactures DCO fatty acid at our chemical processing installation situated at Survey No. 301 P-2, Jada-Kotarwada Road, Village Sardarpura, Post Ravel, Taluka Deodar, District Vav-Tharad, Gujarat 385330.
+
+Sourcing virgin castor oil derived from North Gujarat's castor belt (Banaskantha and Vav-Tharad region) through our 50 TPD seed crushing capacity, our integrated operations provide end-to-end quality control from raw bean expelling through dehydration and fatty acid fractionation.
 
 Our distribution infrastructure services industrial resin and paint manufacturers nationwide:
 

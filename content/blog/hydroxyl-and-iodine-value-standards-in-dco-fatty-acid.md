@@ -27,7 +27,7 @@ faqs:
 
 ## Dehydration Chemistry and Analytical Significance
 
-In synthetic resin manufacturing, industrial baking enamels, and high-solids alkyds, dehydrated castor oil fatty acid (DCO-FA) serves as an integral conjugated drying fatty acid. Produced by the catalytic chemical dehydration of ricinoleic acid followed by fractional vacuum distillation, DCO-FA provides rapid thermal curing and pronounced color-stable characteristics. When evaluating batch quality, polymer chemists and quality auditors focus on two interconnected chemical constants: hydroxyl value and iodine value. In this technical review, we analyze the chemical significance and testing standards of hydroxyl and iodine value in DCO fatty acid standards.
+In synthetic resin manufacturing, industrial baking enamels, and high-solids alkyds, dehydrated castor oil fatty acid (DCO-FA) serves as an integral conjugated drying fatty acid. Obtained via the catalytic chemical dehydration of castor fatty acids followed by fractional vacuum distillation, DCO-FA exhibits rapid thermal curing and pronounced color-stable characteristics. When evaluating batch quality, polymer chemists and quality auditors focus on two interconnected chemical constants: hydroxyl value and iodine value. In this technical review, we analyze the chemical significance and testing standards of hydroxyl and iodine value in DCO fatty acid standards.
 
 The transformation of ricinoleic acid into DCO fatty acid involves the catalytic elimination of the secondary hydroxyl group at C-12 alongside an adjacent hydrogen atom from either C-11 or C-13. This reaction yields two distinct geometric isomers: conjugated 9,11-octadecadienoic acid and non-conjugated 9,12-octadecadienoic acid.
 
@@ -56,7 +56,9 @@ Understanding the balance between hydroxyl and iodine values directly impacts al
 
 ## Sourcing and Regional Infrastructure in Deodar
 
-Nagdev Products manufactures dehydrated castor oil fatty acid at our chemical processing installation situated at Survey No. 301 P-2, Jada-Kotarwada Road, Village Sardarpura, Post Ravel, Taluka Deodar, District Vav-Tharad, Gujarat 385330. Sourcing virgin castor oil derived from North Gujarat's castor belt (Banaskantha and Vav-Tharad region) through our 50 TPD seed crushing capacity, our integrated operations provide end-to-end quality control from raw bean expelling through dehydration and fatty acid distillation.
+Nagdev Products manufactures dehydrated castor oil fatty acid at our chemical processing installation situated at Survey No. 301 P-2, Jada-Kotarwada Road, Village Sardarpura, Post Ravel, Taluka Deodar, District Vav-Tharad, Gujarat 385330.
+
+Sourcing virgin castor oil derived from North Gujarat's castor belt (Banaskantha and Vav-Tharad region) through our 50 TPD seed crushing capacity, our integrated operations provide end-to-end quality control from raw bean expelling through dehydration and fatty acid distillation.
 
 Our distribution infrastructure services domestic and international resin synthesizers:
 

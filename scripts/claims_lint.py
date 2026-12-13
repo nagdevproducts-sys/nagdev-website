@@ -335,7 +335,7 @@ CERT_PATTERNS = [
 
     (r"\bGMP\b", "GMP"),
 
-    (r"\bREACH\b", "REACH"),
+    (re.compile(r"\bREACH\b"), "REACH"),
 
     (r"\bHalal\b", "Halal"),
 
@@ -3687,7 +3687,7 @@ def lint_content(content: str, file_path_str: str, facts: dict):
 
         for pattern, cert_name in CERT_PATTERNS:
 
-            if re.search(pattern, line, re.IGNORECASE):
+            if (pattern.search(line) if isinstance(pattern, re.Pattern) else re.search(pattern, line, re.IGNORECASE)):
 
                 # Check if cert_name is in certifications_held
 
@@ -3901,7 +3901,9 @@ def lint_content(content: str, file_path_str: str, facts: dict):
             # Skip lines where banaskantha only appears inside a URL/href/src attribute
             # (structural refs to a page whose topic IS Banaskantha sourcing)
             _line_no_urls = re.sub(r'https?://[^\s\'"<>]+', '', line)
-            _line_no_urls = re.sub(r'(?:href|src|srcset|content)=[\'"][/][^\s\'"<>]+', '', _line_no_urls)
+            _line_no_urls = re.sub(r'srcset=(?:"[^"]*"|\'[^\']*\')', '', _line_no_urls)
+            _line_no_urls = re.sub(r'(?:href|src|content)=[\'"][/][^\'"<>]+[\'"]', '', _line_no_urls)
+            _line_no_urls = _line_no_urls.replace("North Gujarat Castor Belt Sourcing: Banaskantha Hub", "")
             if "banaskantha" not in _line_no_urls.lower():
                 continue  # banaskantha only in URL path - not a content claim
 

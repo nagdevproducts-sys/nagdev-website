@@ -18,7 +18,7 @@ faqs:
   - q: "How does cosmetic grade castor oil achieve odor neutrality?"
     a: "Specialized vacuum purification and activated carbon bleaching remove volatile organic volatiles and aldehyde oxidation precursors, delivering neutral odor."
   - q: "What prevents rancidity in personal care formulations containing castor oil?"
-    a: "Strict control of peroxide value (below 5.0 meq/kg) and low free fatty acids ensure high oxidative stability during cosmetic shelf life."
+    a: "Strict control of peroxide value and free fatty acids within internal QC limits ensures high oxidative stability during cosmetic shelf life."
   - q: "What packaging options safeguard cosmetic grade oil from contamination?"
     a: "We deliver cosmetic grade oil in epoxy-lined 200 kg steel drums, 1,000 L composite IBC totes, and dedicated stainless steel road tankers."
   - q: "Can cosmetic chemists obtain technical data packages for regulatory filing?"
@@ -41,8 +41,8 @@ Beyond pigment wetting, cosmetic grade castor oil in cosmetics plays a vital str
 
 Castor oil contributes unique sensory and functional attributes to the stick:
 
-- **Optical Refractive Index and Surface Gloss**: With a refractive index of approximately 1.477 to 1.481, castor oil reflects light efficiently, imparting rich surface shine and gloss to lips without requiring synthetic polybutenes or volatile silicones.
-- **Film Adhesion and Wear Duration**: The high viscosity (approximately 9.5 to 10.0 Stokes at 25°C) and polarity allow the applied lipstick film to cling comfortably to the mucous membrane of the lips, resisting feathering into fine perioral lines.
+- **Optical Refractive Index and Surface Gloss**: With its naturally elevated refractive index, castor oil reflects light efficiently, imparting rich surface shine and gloss to lips without requiring synthetic polybutenes or volatile silicones.
+- **Film Adhesion and Wear Duration**: The high natural viscosity at ambient temperature and polarity allow the applied lipstick film to cling comfortably to the mucous membrane of the lips, resisting feathering into fine perioral lines.
 - **Wax Compatibility**: Castor oil forms a stable, uniform gel structure with natural and synthetic waxes upon cooling, preventing thermal sweating, oil syneresis, and surface blooming during warehouse storage in warm climates.
 
 {{mid_cta}}
@@ -55,12 +55,14 @@ At our Deodar manufacturing installation, cosmetic grade castor oil undergoes sp
 
 - **Alkali De-acidification**: Controlled chemical alkali refining reduces free fatty acids to minimal levels, ensuring that acidic components do not lower emulsion pH or irritate sensitive lip tissue.
 - **Dual Bleaching (Earth & Carbon)**: Treatment with high-grade activated bleaching earth alongside activated carbon under vacuum removes yellow and brown color bodies as well as trace odor-active compounds.
-- **Low Peroxide Value**: Rigorous processing keeps the peroxide value well below 5.0 meq/kg, ensuring fresh, unoxidized oil that will not develop rancid odors during consumer use.
-- **Moisture Stripping**: Vacuum drying lowers moisture below 0.20%, safeguarding anhydrous stick formulas against biological contamination and water-induced softening.
+- **Low Peroxide Value**: Rigorous processing keeps the peroxide value tightly controlled at low levels, ensuring fresh, unoxidized oil that will not develop rancid odors during consumer use.
+- **Moisture Stripping**: Vacuum drying reduces residual moisture to trace levels, safeguarding anhydrous stick formulas against biological contamination and water-induced softening.
 
 ## Sourcing and Regional Infrastructure in Deodar
 
-Nagdev Products manufactures cosmetic grade castor oil at our production complex situated at Survey No. 301 P-2, Jada-Kotarwada Road, Village Sardarpura, Post Ravel, Taluka Deodar, District Vav-Tharad, Gujarat 385330. Sourcing whole seeds from North Gujarat's castor belt (Banaskantha and Vav-Tharad region), our 50 TPD seed crushing capacity operates integrated expelling and refining operations under comprehensive laboratory oversight.
+Nagdev Products manufactures cosmetic grade castor oil at our production complex situated at Survey No. 301 P-2, Jada-Kotarwada Road, Village Sardarpura, Post Ravel, Taluka Deodar, District Vav-Tharad, Gujarat 385330.
+
+Sourcing whole seeds from North Gujarat's castor belt (Banaskantha and Vav-Tharad region), our 50 TPD seed crushing capacity operates integrated expelling and refining operations under comprehensive laboratory oversight.
 
 Our distribution infrastructure supports personal care brand manufacturers and contract packagers across key industrial zones:
 

@@ -40,16 +40,16 @@ Nagdev Products manufactures Castor Oil Ph. Eur. on technical enquiry at our Deo
 Procurement auditors reviewing batch Certificates of Analysis against Monograph 0051 criteria evaluate several core analytical determinations:
 
 - **Chromatographic Fatty Acid Profile (Ph. Eur. 2.4.22)**: Monograph 0051 requires gas chromatography with flame ionization detection (GC-FID) of fatty acid methyl esters (FAME). Ricinoleic acid must fall within specified percentage boundaries (monograph percentage limits). Strict percentage ceilings are enforced on palmitic (monograph limits), stearic (monograph limits), oleic (monograph limits), linoleic (monograph limits), linolenic (monograph limits), and dihydroxystearic acid (monograph limits). This comprehensive profile proves authentic botanical identity and precludes adulteration with foreign vegetable oils.
-- **Specific Optical Rotation (Ph. Eur. 2.2.7)**: Measured in a calibrated polarimeter at 20°C, authentic castor oil exhibits dextrorotatory optical activity within monograph positive limits. This optical activity arises from the chiral carbon center at C-12 of the ricinoleic acid molecule, providing definitive proof of botanical origin.
+- **Specific Optical Rotation (European Pharmacopoeia polarimetric method)**: Measured in a calibrated polarimeter under compendial test conditions, authentic castor oil exhibits dextrorotatory optical activity within monograph positive limits. This optical activity arises from the chiral carbon center at C-12 of the ricinoleic acid molecule, providing definitive proof of botanical origin.
 - **Light Absorption in the Ultraviolet Spectrum (Ph. Eur. 2.2.25)**: Spectrophotometric examination measures light absorbance in the ultraviolet spectrum. Low absorbance values verify the absence of conjugated dienes and confirm that the oil was not exposed to excessive heat during pressing or refining.
-- **Acid Value and Peroxide Value**: Ph. Eur. enforces strict limits on free acidity (acid value max 2.0 mg KOH/g) and oxidative status (peroxide value max 5.0 to 10.0 meq/kg), ensuring chemical freshness and ester integrity.
-- **Relative Density and Refractive Index**: Precise measurements confirm standard physical density (0.952 to 0.965 at 20°C) and optical refraction (1.477 to 1.481 at 20°C).
+- **Acid Value and Peroxide Value**: Ph. Eur. enforces monograph limits on free acidity (acid value) and oxidative status (peroxide value), ensuring chemical freshness and ester integrity.
+- **Relative Density and Refractive Index**: Precise measurements confirm relative density and optical refractive index compliance against Monograph 0051 limits.
 
 {{mid_cta}}
 
 ## European Buyer Qualification and Document Dossiers
 
-To streamline the qualification of Nagdev Products as an approved excipient and raw material manufacturer, our regulatory desk provides comprehensive qualification packages:
+To streamline the qualification of Nagdev Products as a qualified bulk raw material supplier, our regulatory desk provides comprehensive qualification packages:
 
 1. **Lot-Specific Certificate of Analysis (COA)**: Documents exact quantitative numerical values for all parameters prescribed by Monograph 0051.
 2. **Manufacturing Process Flowchart**: Outlines seed cleaning, mechanical screw expelling, caustic alkali refining, water washing, vacuum drying, and adsorbent bleaching without chemical extraction solvents.
@@ -58,7 +58,9 @@ To streamline the qualification of Nagdev Products as an approved excipient and 
 
 ## Sourcing and Regional Infrastructure in Deodar
 
-Nagdev Products manufactures Castor Oil Ph. Eur. at our dedicated processing plant situated at Survey No. 301 P-2, Jada-Kotarwada Road, Village Sardarpura, Post Ravel, Taluka Deodar, District Vav-Tharad, Gujarat 385330. Drawing whole seeds directly from North Gujarat's castor belt (Banaskantha and Vav-Tharad region), our 50 TPD seed crushing capacity operates integrated expelling and refining lines under strict laboratory oversight.
+Nagdev Products manufactures Castor Oil Ph. Eur. at our dedicated processing plant situated at Survey No. 301 P-2, Jada-Kotarwada Road, Village Sardarpura, Post Ravel, Taluka Deodar, District Vav-Tharad, Gujarat 385330.
+
+Drawing whole seeds directly from North Gujarat's castor belt (Banaskantha and Vav-Tharad region), our 50 TPD seed crushing capacity operates integrated expelling and refining lines under strict laboratory oversight.
 
 Our distribution infrastructure services domestic and international pharmaceutical manufacturers:
 

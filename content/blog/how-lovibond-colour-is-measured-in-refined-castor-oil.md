@@ -56,7 +56,9 @@ Evaluating Lovibond colour in refined castor oil highlights distinct processing 
 
 ## Sourcing and Refining Excellence in Deodar
 
-Nagdev Products manufactures refined castor oil at our industrial installation situated at Survey No. 301 P-2, Jada-Kotarwada Road, Village Sardarpura, Post Ravel, Taluka Deodar, District Vav-Tharad, Gujarat 385330. Sourcing whole seeds directly from North Gujarat's castor belt (Banaskantha and Vav-Tharad region), our 50 TPD seed crushing capacity operates integrated expelling, alkali alkali refining, and vacuum bleaching lines under continuous quality monitoring.
+Nagdev Products manufactures refined castor oil at our industrial installation situated at Survey No. 301 P-2, Jada-Kotarwada Road, Village Sardarpura, Post Ravel, Taluka Deodar, District Vav-Tharad, Gujarat 385330.
+
+Sourcing whole seeds directly from North Gujarat's castor belt (Banaskantha and Vav-Tharad region), our 50 TPD seed crushing capacity operates integrated expelling, alkali alkali refining, and vacuum bleaching lines under continuous quality monitoring.
 
 Our distribution infrastructure services domestic and international chemical formulators:
 

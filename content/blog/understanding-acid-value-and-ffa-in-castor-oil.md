@@ -62,7 +62,9 @@ The concentration of free acidity directly determines processing performance acr
 
 Nagdev Products evaluates acid value on every production batch in accordance with standardized test procedures (standardized titration, ISO 660, or standardized titration). A representative oil sample is dissolved in a refined solvent mixture (typically equal parts ethanol and toluene) and titrated against standardized 0.1 N potassium hydroxide solution using phenolphthalein indicator until a persistent faint pink endpoint appears.
 
-Our manufacturing facility situated at Survey No. 301 P-2, Jada-Kotarwada Road, Village Sardarpura, Post Ravel, Taluka Deodar, District Vav-Tharad, Gujarat 385330 operates under rigorous quality controls. Sourcing seed directly from North Gujarat's castor belt (Banaskantha and Vav-Tharad region) through our 50 TPD seed crushing capacity, our fresh seed intake prevents enzymatic hydrolysis, ensuring low baseline acidity across our entire product range.
+Our manufacturing facility situated at Survey No. 301 P-2, Jada-Kotarwada Road, Village Sardarpura, Post Ravel, Taluka Deodar, District Vav-Tharad, Gujarat 385330 operates under rigorous quality controls.
+
+Sourcing seed directly from North Gujarat's castor belt (Banaskantha and Vav-Tharad region) through our 50 TPD seed crushing capacity, our fresh seed intake prevents enzymatic hydrolysis, ensuring low baseline acidity across our entire product range.
 
 Our logistics network coordinates continuous bulk deliveries:
 

@@ -55,7 +55,9 @@ Evaluating hydrogenated castor oil COA data ensures reliable performance across 
 
 ## Sourcing and Regional Infrastructure in Deodar
 
-Nagdev Products manufactures hydrogenated castor oil at our production installation located at Survey No. 301 P-2, Jada-Kotarwada Road, Village Sardarpura, Post Ravel, Taluka Deodar, District Vav-Tharad, Gujarat 385330. Sourcing whole seeds directly from North Gujarat's castor belt (Banaskantha and Vav-Tharad region), our 50 TPD seed crushing capacity operates integrated expelling and hydrogenation units under strict laboratory oversight.
+Nagdev Products manufactures hydrogenated castor oil at our production installation located at Survey No. 301 P-2, Jada-Kotarwada Road, Village Sardarpura, Post Ravel, Taluka Deodar, District Vav-Tharad, Gujarat 385330.
+
+Sourcing whole seeds directly from North Gujarat's castor belt (Banaskantha and Vav-Tharad region), our 50 TPD seed crushing capacity operates integrated expelling and hydrogenation units under strict laboratory oversight.
 
 Our distribution infrastructure services industrial wax consumers nationwide:
 

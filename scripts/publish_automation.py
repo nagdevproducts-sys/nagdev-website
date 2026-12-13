@@ -124,7 +124,7 @@ def check_queue_alert(dry_run=False):
                     "gh", "issue", "create",
                     "--title", title,
                     "--body", body,
-                    "--label", "content-queue"
+                    "--label", "seo-alert"
                 ], check=True)
                 print(f"[SUCCESS] Opened GitHub Issue: '{title}'")
             except Exception as e:

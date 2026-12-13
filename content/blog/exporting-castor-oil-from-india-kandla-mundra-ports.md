@@ -37,7 +37,7 @@ Geographically, the vast majority of Indian castor seed crushing and refining oc
 
 Evaluating the logistical infrastructure of Mundra and Kandla highlights specific capabilities for bulk and containerized shipping:
 
-- **Mundra Port (APSEZ)**: India's largest private commercial port features state-of-the-art container terminals, deep-water container berths, dedicated railway freight corridors, and specialized tank farms. Mundra provides frequent, direct container liner sailings to Rotterdam, Antwerp, Hamburg, Felixstowe, New York, Houston, Shanghai, Busan, and Yokohama.
+- **Mundra Port (APSEZ)**: India's major private commercial port features state-of-the-art container terminals, deep-water container berths, dedicated railway freight corridors, and specialized tank farms. Mundra provides frequent, direct container liner sailings to Rotterdam, Antwerp, Hamburg, Felixstowe, New York, Houston, Shanghai, Busan, and Yokohama.
 - **Deendayal Port (Kandla)**: A major public port authority with extensive liquid bulk terminal facilities, specialized vegetable oil jetties, and dedicated pipeline manifolds. Kandla handles large parcel tankers for bulk liquid vegetable oil exports alongside containerized cargo.
 - **Domestic Transit Corridor from Deodar**: Situated at Survey No. 301 P-2, Jada-Kotarwada Road, Village Sardarpura, Post Ravel, Taluka Deodar, District Vav-Tharad, Gujarat 385330, our plant is located approximately 240 to 280 kilometers from these ports. Dedicated freight carriers transport sealed container loads to port container freight stations (CFS) via direct highway corridors, minimizing pre-shipment delays.
 
@@ -45,7 +45,7 @@ Evaluating the logistical infrastructure of Mundra and Kandla highlights specifi
 
 Selecting the appropriate export packaging protects refined castor oil and its derivatives against moisture ingress, contamination, and thermal oxidation during multi-week ocean voyages:
 
-1. **Epoxy-Lined Steel Drums (200 kg net / 80 drums per 20ft FCL)**: Internal baked epoxy linings isolate refined oils from raw steel surfaces. Drums are secured onto fumigated wooden or plastic pallets and secured with heavy-duty lashing inside twenty-foot ocean containers.
+1. **Epoxy-Lined Steel Drums (200 kg net / 80 drums per 20ft FCL)**: Internal baked epoxy linings isolate refined oils from raw steel surfaces. Drums are secured onto ISPM-15 heat-treated wooden or plastic pallets and secured with heavy-duty lashing inside twenty-foot ocean containers.
 2. **Intermediate Bulk Containers (1,000 L IBC totes / 18 to 20 IBCs per 20ft FCL)**: High-density polyethylene composite bottles in tubular steel cages provide efficient mechanical handling and forklift maneuverability at destination warehouses.
 3. **Multi-Layer Flexitanks (20 to 21.5 MT in 20ft Dry Box)**: sanitary, high-barrier polyethylene flexitanks convert standard dry ocean containers into bulk liquid carriers, delivering the most economical freight rates for large-volume industrial consumers.
 4. **Dedicated Stainless Steel ISO Tanks (20 to 25 MT)**: Insulated, temperature-controllable ISO tanks equipped with top and bottom discharge valves for high-grade pharmaceutical and technical excipient buyers.
