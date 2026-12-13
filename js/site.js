@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  // ── Header scroll behaviour ──────────────────────────────────────────────
+  // ── Header scroll behaviour & reading progress bar ────────────────────────
   const header = document.getElementById('site-header');
   if (header) {
     const topBar = document.querySelector('.top-bar');
@@ -16,17 +16,37 @@
         window.requestAnimationFrame(() => {
           const topBarH = (topBar && topBar.offsetHeight) ? topBar.offsetHeight : 35;
           header.classList.toggle('scrolled', window.scrollY > topBarH);
+          const docH = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+          header.style.setProperty('--scroll-pct', pct.toFixed(2) + '%');
           ticking = false;
         });
         ticking = true;
       }
     };
     window.addEventListener('scroll', onScroll, { passive: true });
-    if (window.scrollY > 0) {
-      onScroll();
-    } else {
-      header.classList.remove('scrolled');
-    }
+    onScroll();
+  }
+
+  // ── Homepage Application & Formulation Matrix Filter ─────────────────────
+  const matrixTabs = document.querySelectorAll('.matrix-tab-btn[data-matrix-sector]');
+  const matrixCards = document.querySelectorAll('.matrix-grade-row[data-sectors]');
+  if (matrixTabs.length && matrixCards.length) {
+    matrixTabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sector = btn.getAttribute('data-matrix-sector');
+        matrixTabs.forEach(t => {
+          const isActive = t === btn;
+          t.classList.toggle('active', isActive);
+          t.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        });
+        matrixCards.forEach(row => {
+          const sectors = (row.getAttribute('data-sectors') || '').split(',');
+          const match = sector === 'all' || sectors.includes(sector);
+          row.style.display = match ? '' : 'none';
+        });
+      });
+    });
   }
 
   // ── Template Hydration for Mega-Menu & Mobile Navigation (Performance) ──
@@ -317,8 +337,15 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    fadeEls.forEach(el => observer.observe(el));
+    }, { threshold: 0.01, rootMargin: '0px 0px 140px 0px' });
+    fadeEls.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 140) {
+        el.classList.add('visible');
+      } else {
+        observer.observe(el);
+      }
+    });
   } else {
     fadeEls.forEach(el => el.classList.add('visible'));
   }
@@ -866,6 +893,11 @@
           addSampleItem(slug, formattedName);
         });
       }
+      const noteParam = params.get('note');
+      if (noteParam) {
+        const msgBox = document.getElementById('enquiry-message') || document.getElementById('message');
+        if (msgBox && !msgBox.value) msgBox.value = noteParam;
+      }
     } catch (e) {}
   }
 
@@ -1080,5 +1112,652 @@
     setupLogoTriggers();
   }
 })();
+
+  // ── Container Payload & Export Packing Estimator ([data-export-calc]) ────
+  document.querySelectorAll('[data-export-calc]').forEach((root) => {
+    const GRADES = {
+      fsg:   { label: 'First Special Grade (NDEVOLEO™ FSG)', form: 'liquid', slug: 'first-special-grade-castor-oil' },
+      comm:  { label: 'Commercial Castor Oil (NDEVOLEO™ COMM)', form: 'liquid', slug: 'commercial-castor-oil' },
+      dco:   { label: 'Dehydrated Castor Oil (NDEVOLEO™ DCO)', form: 'liquid', slug: 'dehydrated-castor-oil' },
+      hco:   { label: 'Hydrogenated Castor Oil (NDEVWAX™ HCO)', form: 'solid', slug: 'hydrogenated-castor-oil' },
+      cake:  { label: 'Expeller Castor Cake (NDEVAGRO™ CAKE)', form: 'solid', slug: 'castor-cake' }
+    };
+    const PACKS = {
+      drums:    { name: '200L Steel Drums (180 kg Net)', allowed: ['liquid', 'solid'] },
+      totes:    { name: '950 kg IBC Totes', allowed: ['liquid'] },
+      flexibag: { name: 'Bulk Polyethylene Flexitank', allowed: ['liquid'] },
+      isotank:  { name: 'Dedicated Stainless ISO Tank', allowed: ['liquid'] },
+      bags:     { name: '25 kg Moisture-Barrier Bags', allowed: ['solid'] }
+    };
+    const ZONES = {
+      europe:   { label: 'Europe (Rotterdam / Hamburg / Antwerp / Genoa)', hubs: 'Rotterdam · Hamburg · Antwerp' },
+      americas: { label: 'North America (Houston / NY-NJ / Savannah)', hubs: 'Houston · NY/NJ · Savannah' },
+      eastasia: { label: 'East Asia (Shanghai / Ningbo / Busan / Yokohama)', hubs: 'Shanghai · Ningbo · Busan' },
+      gcc_sea:  { label: 'SE Asia & Middle East (Singapore / Jebel Ali / Dammam)', hubs: 'Singapore · Jebel Ali · Dammam' }
+    };
+
+    const state = { grade: 'fsg', pack: 'drums', size: '20ft', pallet: true, zone: 'europe' };
+
+    const gradeBtns = root.querySelectorAll('[data-calc-grade]');
+    const packBtns = root.querySelectorAll('[data-calc-pack]');
+    const sizeBtns = root.querySelectorAll('[data-calc-size]');
+    const palletBtn = root.querySelector('[data-calc-pallet]');
+    const zoneBtns = root.querySelectorAll('[data-calc-zone]');
+
+    const elNet = root.querySelector('[data-calc-out="net"]');
+    const elUnits = root.querySelector('[data-calc-out="units"]');
+    const elPorts = root.querySelector('[data-calc-out="ports"]');
+    const elFillLbl = root.querySelector('[data-calc-out="fill-label"]');
+    const elSectionLbl = root.querySelector('[data-calc-out="section-label"]');
+    const elBar = root.querySelector('[data-calc-out="bar"]');
+    const elDiagram = root.querySelector('[data-calc-out="diagram"]');
+    const elDiaFill = root.querySelector('[data-calc-out="diagram-fill"]');
+    const elDiaUnit = root.querySelector('[data-calc-out="diagram-unit"]');
+    const elDiaNet = root.querySelector('[data-calc-out="diagram-net"]');
+    const elCta = root.querySelector('[data-calc-out="cta"]');
+
+    function render() {
+      const g = GRADES[state.grade];
+      // Ensure active packing fits form (liquid vs solid)
+      if (!PACKS[state.pack].allowed.includes(g.form)) {
+        state.pack = g.form === 'liquid' ? 'drums' : 'bags';
+      }
+      // Flexibag and ISO Tank run as single-unit 20ft-footprint modules
+      if ((state.pack === 'flexibag' || state.pack === 'isotank') && state.size === '40ft') {
+        state.size = '20ft';
+      }
+
+      gradeBtns.forEach(b => {
+        const on = b.getAttribute('data-calc-grade') === state.grade;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      packBtns.forEach(b => {
+        const pk = b.getAttribute('data-calc-pack');
+        const ok = PACKS[pk].allowed.includes(g.form);
+        b.disabled = !ok;
+        const on = ok && pk === state.pack;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      sizeBtns.forEach(b => {
+        const sz = b.getAttribute('data-calc-size');
+        const ok = !(sz === '40ft' && (state.pack === 'flexibag' || state.pack === 'isotank'));
+        b.disabled = !ok;
+        const on = ok && sz === state.size;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      if (palletBtn) {
+        palletBtn.setAttribute('aria-pressed', state.pallet ? 'true' : 'false');
+        const pill = palletBtn.querySelector('.calc-pallet-pill');
+        if (pill) pill.textContent = state.pallet ? 'ISPM-15 ON' : 'LOOSE / FLOOR';
+      }
+      zoneBtns.forEach(b => {
+        const on = b.getAttribute('data-calc-zone') === state.zone;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+
+      let net = '14.4 – 16.0', units = '80 × 180 kg Drums', pct = 74;
+      if (state.pack === 'drums') {
+        if (state.size === '20ft') {
+          net = state.pallet ? '14.4' : '14.4 – 16.0';
+          units = state.pallet ? '80 Drums (Palletized)' : '80 – 88 Drums';
+          pct = state.pallet ? 72 : 78;
+        } else {
+          net = '22.0 – 24.0';
+          units = '122 – 133 Drums';
+          pct = 90;
+        }
+      } else if (state.pack === 'totes') {
+        if (state.size === '20ft') {
+          net = '19.0'; units = '20 × 950 kg IBC Totes'; pct = 86;
+        } else {
+          net = '22.8 – 24.7'; units = '24 – 26 × 950 kg IBC Totes'; pct = 92;
+        }
+      } else if (state.pack === 'flexibag') {
+        net = '20.0 – 22.0'; units = '1 × 20ft Bulk Flexitank'; pct = 94;
+      } else if (state.pack === 'isotank') {
+        net = '20.0 – 24.0'; units = '1 × Stainless ISO Tank'; pct = 96;
+      } else if (state.pack === 'bags') {
+        if (state.size === '20ft') {
+          net = state.pallet ? '16.0 – 18.0' : '16.0 – 20.0';
+          units = state.pallet ? '640 – 720 Bags (Palletized)' : '640 – 800 × 25 kg Bags';
+          pct = state.pallet ? 78 : 86;
+        } else {
+          net = '22.0 – 25.0'; units = '880 – 1,000 × 25 kg Bags'; pct = 93;
+        }
+      }
+
+      if (elNet) elNet.innerHTML = `${net} <span>MT</span>`;
+      if (elUnits) elUnits.textContent = units;
+      if (elPorts) elPorts.textContent = ZONES[state.zone].hubs;
+      if (elFillLbl) elFillLbl.textContent = `${net} MT (${pct}% Load Profile)`;
+      if (elSectionLbl) elSectionLbl.textContent = state.size === '40ft' ? "40' High Cube FCL Profile" : (state.pack === 'isotank' ? 'ISO Tank Container Profile' : "20' Standard FCL Profile");
+      if (elBar) elBar.style.width = `${pct}%`;
+      if (elDiaFill) elDiaFill.style.width = `${pct}%`;
+      if (elDiagram) elDiagram.style.width = state.size === '40ft' ? '100%' : '82%';
+      if (elDiaUnit) elDiaUnit.textContent = PACKS[state.pack].name;
+      if (elDiaNet) elDiaNet.textContent = `${net} MT`;
+      if (elCta) {
+        const note = `Export enquiry: ${g.label} | Packing: ${units} | Load: ${net} MT (${state.size === '40ft' ? '40ft HC FCL' : '20ft Standard FCL'}) | Destination: ${ZONES[state.zone].label}`;
+        elCta.setAttribute('href', `/contact?type=quote&product=${encodeURIComponent(g.slug)}&note=${encodeURIComponent(note)}`);
+      }
+    }
+
+    gradeBtns.forEach(b => b.addEventListener('click', () => { state.grade = b.getAttribute('data-calc-grade'); render(); }));
+    packBtns.forEach(b => b.addEventListener('click', () => { state.pack = b.getAttribute('data-calc-pack'); render(); }));
+    sizeBtns.forEach(b => b.addEventListener('click', () => { state.size = b.getAttribute('data-calc-size'); render(); }));
+    if (palletBtn) palletBtn.addEventListener('click', () => { state.pallet = !state.pallet; render(); });
+    zoneBtns.forEach(b => b.addEventListener('click', () => { state.zone = b.getAttribute('data-calc-zone'); render(); }));
+    render();
+  });
+
+  // ── Executive Cursor Spotlight, 3D Tilt & Magnetic Pull (Desktop only) ──
+  if (
+    window.matchMedia &&
+    window.matchMedia('(pointer: fine)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    const SPOT_SEL = '.portfolio-card, .industry-item, .matrix-grade-row, .product-card, .product-hero-media-card, .product-summary-tile, .product-app-card, .qe-pillar-card, .export-market-card, .dossier-card, .incoterm-card, .export-pack-card, .chem-stage-card, .chem-prod-card, .why-item, .blog-card';
+    const TILT_SEL = '.product-hero-media-card, .portfolio-card, .product-card, .qe-pillar-card, .export-market-card, .export-pack-card, .chem-stage-card, .chem-prod-card';
+    const PHOTO_SEL = '.hero-image, .origin-image, .manufacturing-img-wrap, .about-snippet-img, .plant-process-img, .portfolio-card-img, .product-card-img-wrap, .product-media-img-frame, .qe-photo-frame, .refinery-photo-frame';
+    const BTN_SEL = '.btn-primary, .btn-gold, .btn-outline, .btn-secondary';
+
+    let lastCard = null;
+    let lastBtn = null;
+
+    document.addEventListener('pointermove', (e) => {
+      // Spotlight & 3D Tilt on Cards
+      const card = e.target.closest(SPOT_SEL);
+      if (lastCard && lastCard !== card) {
+        lastCard.style.setProperty('--rx', '0deg');
+        lastCard.style.setProperty('--ry', '0deg');
+        lastCard.style.setProperty('--ty', '0px');
+      }
+      lastCard = card;
+      if (card) {
+        const r = card.getBoundingClientRect();
+        const lx = e.clientX - r.left;
+        const ly = e.clientY - r.top;
+        card.style.setProperty('--mx', lx.toFixed(1) + 'px');
+        card.style.setProperty('--my', ly.toFixed(1) + 'px');
+        if (card.matches(TILT_SEL)) {
+          const nx = Math.max(-1, Math.min(1, (lx / Math.max(1, r.width) - 0.5) * 2));
+          const ny = Math.max(-1, Math.min(1, (ly / Math.max(1, r.height) - 0.5) * 2));
+          card.style.setProperty('--rx', (-ny * 4.5).toFixed(2) + 'deg');
+          card.style.setProperty('--ry', (nx * 4.5).toFixed(2) + 'deg');
+          card.style.setProperty('--ty', '-3px');
+        }
+      }
+
+      // Photo Pan + Zoom (Hero, Product Media Card, Portfolio Cards, Origin)
+      const frame = e.target.closest(PHOTO_SEL) || (card ? card.querySelector('.portfolio-card-img, .product-card-img-wrap, .product-media-img-frame') : null);
+      if (frame) {
+        const img = frame.querySelector('img');
+        if (img) {
+          const r = frame.getBoundingClientRect();
+          const nx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 2));
+          const ny = Math.max(-1, Math.min(1, ((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 2));
+          const range = (frame.classList.contains('hero-image') || frame.classList.contains('origin-image') || frame.classList.contains('product-media-img-frame')) ? 10 : 7;
+          img.style.setProperty('--px', (-nx * range).toFixed(2) + 'px');
+          img.style.setProperty('--py', (-ny * range).toFixed(2) + 'px');
+          img.style.setProperty('--ps', '1.055');
+        }
+      }
+
+      // Magnetic CTA Button Pull
+      const btn = e.target.closest(BTN_SEL);
+      if (lastBtn && lastBtn !== btn) {
+        lastBtn.style.setProperty('--bx', '0px');
+        lastBtn.style.setProperty('--by', '0px');
+      }
+      lastBtn = btn;
+      if (btn) {
+        const r = btn.getBoundingClientRect();
+        const dx = Math.max(-7, Math.min(7, (e.clientX - (r.left + r.width / 2)) * 0.2));
+        const dy = Math.max(-5, Math.min(5, (e.clientY - (r.top + r.height / 2)) * 0.2));
+        btn.style.setProperty('--bx', dx.toFixed(1) + 'px');
+        btn.style.setProperty('--by', dy.toFixed(1) + 'px');
+      }
+    }, { passive: true });
+
+    document.addEventListener('pointerleave', () => {
+      if (lastCard) {
+        lastCard.style.setProperty('--rx', '0deg');
+        lastCard.style.setProperty('--ry', '0deg');
+        lastCard.style.setProperty('--ty', '0px');
+        lastCard = null;
+      }
+      if (lastBtn) {
+        lastBtn.style.setProperty('--bx', '0px');
+        lastBtn.style.setProperty('--by', '0px');
+        lastBtn = null;
+      }
+    });
+
+    document.querySelectorAll(PHOTO_SEL + ', ' + TILT_SEL).forEach((el) => {
+      el.addEventListener('pointerleave', () => {
+        if (el.matches(TILT_SEL)) {
+          el.style.setProperty('--rx', '0deg');
+          el.style.setProperty('--ry', '0deg');
+          el.style.setProperty('--ty', '0px');
+        }
+        const img = el.matches(PHOTO_SEL) ? el.querySelector('img') : el.querySelector('.portfolio-card-img img, .product-card-img-wrap img, .product-media-img-frame img');
+        if (img) {
+          img.style.setProperty('--px', '0px');
+          img.style.setProperty('--py', '0px');
+          img.style.setProperty('--ps', '1');
+        }
+      });
+    });
+
+    document.querySelectorAll(BTN_SEL).forEach((btn) => {
+      btn.addEventListener('pointerleave', () => {
+        btn.style.setProperty('--bx', '0px');
+        btn.style.setProperty('--by', '0px');
+      });
+    });
+  }
+
+
+  // ── Verified 32-Product Catalog Registry (for Ctrl+K Search, Compare & Sizing) ──
+  const NAGDEV_CATALOG = [{"slug":"commercial-castor-oil","name":"Commercial Castor Oil","code":"NDEVOLEO™ COMM","status":"regular_supply","statusLabel":"Regular Supply","cas":"8001-79-4","hs":"1515.30","form":"Viscous Liquid","pack":"Drums, IBCs, flexitanks, ISO tanks · Dispatch: Deodar, Vav-Tharad district, Gujarat","apps":"Industrial Lubricants & Greases · Alkyd Resins & Protective Paints"},{"slug":"first-special-grade-castor-oil","name":"First Special Grade (FSG) Castor Oil","code":"NDEVOLEO™ FSG","status":"regular_supply","statusLabel":"Regular Supply","cas":"8001-79-4","hs":"1515.30","form":"Viscous Transparent Liquid","pack":"Drums, IBCs, flexitanks, ISO tanks · Dispatch: Deodar, Vav-Tharad district, Gujarat","apps":"Urethane Elastomers & Adhesives · Cosmetics & Personal Care"},{"slug":"fpd-castor-oil","name":"First Pressed Degummed (FPD) Castor Oil","code":"NDEVOLEO™ FPD","status":"regular_supply","statusLabel":"Regular Supply","cas":"8001-79-4","hs":"1515.30","form":"Viscous Liquid","pack":"Drums, IBCs, flexitanks, ISO tanks · Dispatch: Deodar, Vav-Tharad district, Gujarat","apps":"Industrial Lubricants · Industrial lubricant formulations"},{"slug":"castor-cake","name":"Castor Cake","code":"NDEVAGRO™ CAKE","status":"regular_supply","statusLabel":"Regular Supply","cas":"—","hs":"2306.90","form":"Solid (Expeller Cake / Meal / Pellets)","pack":"50 kg bags, jumbo bags · Dispatch: Deodar, Vav-Tharad district, Gujarat","apps":"Organic Soil Input & Manure · Commercial Fertilizer Blending"},{"slug":"hydrogenated-castor-oil","name":"Hydrogenated Castor Oil (HCO)","code":"NDEVWAX™ HCO","status":"regular_supply","statusLabel":"Regular Supply","cas":"8001-78-3","hs":"1516.20","form":"Solid (White Flakes / Powder)","pack":"25 kg bags, jumbo bags · Dispatch: Deodar, Vav-Tharad district, Gujarat","apps":"Lithium Complex Lubricating Greases · Thixotropic Rheology in Coatings"},{"slug":"dehydrated-castor-oil","name":"Dehydrated Castor Oil (DCO)","code":"NDEVOLEO™ DCO","status":"regular_supply","statusLabel":"Regular Supply","cas":"64147-40-6","hs":"1518.00","form":"Viscous Liquid","pack":"Drums, IBCs, flexitanks, ISO tanks · Dispatch: Deodar, Vav-Tharad district, Gujarat","apps":"Architectural Paints & Varnishes · Quick-Set Printing Inks"},{"slug":"dco-fatty-acid","name":"DCO Fatty Acid","code":"NDEVACID™ DCO-FA","status":"regular_supply","statusLabel":"Regular Supply","cas":"61789-45-5","hs":"3823.19","form":"Pale Yellow Liquid","pack":"Drums, IBCs, flexitanks, ISO tanks · Dispatch: Deodar, Vav-Tharad district, Gujarat","apps":"High-Solids Alkyd Enamels · Stoving & Baking Enamels"},{"slug":"ppg-castor-oil","name":"Pale Pressed Grade (PPG) Castor Oil","code":"NDEVOLEO™ PPG","status":"on_enquiry","statusLabel":"On Enquiry","cas":"8001-79-4","hs":"1515.30","form":"Viscous Liquid","pack":"Drums, IBCs, flexitanks, ISO tanks · Dispatch: Deodar, Vav-Tharad district, Gujarat","apps":"Urethane resins and adhesives where low colour is required · Lubricant blends"},{"slug":"cold-pressed-castor-oil","name":"Cold Pressed Castor Oil","code":"NDEVOLEO™ CP","status":"on_enquiry","statusLabel":"On Enquiry","cas":"8001-79-4","hs":"1515.30","form":"Viscous Virgin Liquid","pack":"Drums, IBCs, flexitanks, ISO tanks · Dispatch: Deodar, Vav-Tharad district, Gujarat","apps":"Cosmetic & Personal-Care Formulations · Skin-Care Formulation Bases"},{"slug":"castor-oil-bp93","name":"Castor Oil BP","code":"NDEVOLEO™ BP","status":"on_enquiry","statusLabel":"On Enquiry","cas":"8001-79-4","hs":"1515.30","form":"Viscous Liquid","pack":"Drums, IBCs · Dispatch: Deodar, Vav-Tharad district, Gujarat","apps":"Pharmaceutical Excipients · Topical Ointments & Liniments"},{"slug":"castor-oil-usp-nf","name":"Castor Oil USP-NF","code":"NDEVOLEO™ USP","status":"on_enquiry","statusLabel":"On Enquiry","cas":"8001-79-4","hs":"1515.30","form":"Viscous Liquid","pack":"Drums, IBCs · Dispatch: Deodar, Vav-Tharad district, Gujarat","apps":"USP-NF Compendial Compounding · Lipid-Based Carrier Systems"},{"slug":"castor-oil-ph-eur","name":"Castor Oil Ph. Eur.","code":"NDEVOLEO™ EP","status":"on_enquiry","statusLabel":"On Enquiry","cas":"8001-79-4","hs":"1515.30","form":"Viscous Liquid","pack":"Drums, IBCs · Dispatch: Deodar, Vav-Tharad district, Gujarat","apps":"European Pharmacopoeia Compounding · Dermatological Preparations"},{"slug":"castor-oil-ip","name":"Castor Oil IP","code":"NDEVOLEO™ IP","status":"on_enquiry","statusLabel":"On Enquiry","cas":"8001-79-4","hs":"1515.30","form":"Viscous Liquid","pack":"Drums, IBCs · Dispatch: Deodar, Vav-Tharad district, Gujarat","apps":"Indian Pharmacopoeia Compounding · Topical & Medicinal Ointments"},{"slug":"castor-oil-jp","name":"Castor Oil JP","code":"NDEVOLEO™ JP","status":"on_enquiry","statusLabel":"On Enquiry","cas":"8001-79-4","hs":"1515.30","form":"Viscous Liquid","pack":"Drums, IBCs · Dispatch: Deodar, Vav-Tharad district, Gujarat","apps":"Japanese Pharmacopoeia Compounding · Liquid Formulations"},{"slug":"cosmetic-grade-castor-oil","name":"Cosmetic Grade Castor Oil","code":"NDEVOLEO™ COS","status":"on_enquiry","statusLabel":"On Enquiry","cas":"8001-79-4","hs":"1515.30","form":"Viscous Liquid","pack":"Drums, IBCs · Dispatch: Deodar, Vav-Tharad district, Gujarat","apps":"Lip Balms & Color Cosmetics · Hair Care Products"},{"slug":"ricinoleic-acid","name":"Ricinoleic Acid","code":"NDEVACID™ RIC","status":"under_development","statusLabel":"Under Development","cas":"141-22-0","hs":"2918.19","form":"Viscous Liquid","pack":"Target packaging (to be confirmed)","apps":"Metalworking Soluble Oils · Bio-Based Polyurethane Polyols"},{"slug":"12-hydroxystearic-acid","name":"12-Hydroxystearic Acid (12-HSA)","code":"NDEVACID™ 12-HSA","status":"under_development","statusLabel":"Under Development","cas":"106-14-9","hs":"2918.19","form":"Solid (Creamish Flakes / Powder)","pack":"Target packaging (to be confirmed)","apps":"Lithium Complex Greases · Coating Rheology Modifiers"},{"slug":"sebacic-acid","name":"Sebacic Acid","code":"NDEVACID™ SEB","status":"under_development","statusLabel":"Under Development","cas":"111-20-6","hs":"2917.13","form":"Solid (White Powder / Crystals)","pack":"Target packaging (to be confirmed)","apps":"Bio-Based Engineering Polyamides · Synthetic Lubricant Diesters"},{"slug":"high-protein-castor-meal","name":"High-Protein Castor Meal","code":"NDEVAGRO™ HPRO","status":"under_development","statusLabel":"Under Development","cas":"—","hs":"2306.90","form":"Solid (De-oiled Meal / Powder)","pack":"Target packaging (to be confirmed)","apps":"High-Nitrogen Organic Farming · Organic Soil Input"},{"slug":"crude-glycerin","name":"Crude Glycerin","code":"NDEVGLY™ CRUDE","status":"under_development","statusLabel":"Under Development","cas":"56-81-5","hs":"1520.00","form":"Viscous Liquid","pack":"Target packaging (to be confirmed)","apps":"Commercial Glycerin Distillation (Target) · Anaerobic Biogas Fermentation (Target)"},{"slug":"refined-glycerin","name":"Refined Glycerin","code":"NDEVGLY™ REF","status":"under_development","statusLabel":"Under Development","cas":"56-81-5","hs":"2905.45","form":"Viscous Liquid","pack":"Target packaging (to be confirmed)","apps":"Alkyd Resins & Surface Coatings (Target) · Polyurethane Foam Chain Extender (Target)"},{"slug":"bio-polyurethane-polyols","name":"Bio-Polyurethane Polyols","code":"NDEVPOL™ BIO","status":"under_development","statusLabel":"Under Development","cas":"8001-79-4 / 61789-44-4","hs":"3907.29","form":"Viscous Liquid","pack":"Target packaging (to be confirmed)","apps":"Rigid Insulation Polyurethane Foams · Flexible & Integral Skin Foams"},{"slug":"sodium-sulphate-anhydrous","name":"Sodium Sulphate Anhydrous","code":"NDEVCHEM™ NA2SO4","status":"under_development","statusLabel":"Under Development","cas":"7757-82-6","hs":"2833.11","form":"Solid (White Crystalline Powder)","pack":"Target packaging (to be confirmed)","apps":"Powdered Laundry Detergents · Container & Flat Glass Refining"},{"slug":"dioctyl-sebacate","name":"Dioctyl Sebacate (DOS)","code":"NDEVEST™ DOS","status":"under_development","statusLabel":"Under Development","cas":"122-62-3","hs":"2917.13","form":"Liquid","pack":"Target packaging (to be confirmed)","apps":"Synthetic Lubricants (Target) · Cold-Resistant Cable Sheathing (Target)"},{"slug":"dibutyl-sebacate","name":"Dibutyl Sebacate (DBS)","code":"NDEVEST™ DBS","status":"under_development","statusLabel":"Under Development","cas":"109-43-3","hs":"2917.13","form":"Liquid","pack":"Target packaging (to be confirmed)","apps":"Safety Glass PVB Interlayers (Target) · Cellulose Films & Coatings (Target)"},{"slug":"methyl-12-hydroxystearate","name":"Methyl 12-Hydroxystearate","code":"NDEVEST™ M12H","status":"under_development","statusLabel":"Under Development","cas":"141-23-1","hs":"2918.19","form":"Solid (White Flakes / Powder)","pack":"Target packaging (to be confirmed)","apps":"Low-Melting Grease Precursors · Plasticizers & Slip Additives"},{"slug":"methyl-ricinoleate","name":"Methyl Ricinoleate","code":"NDEVEST™ MR","status":"under_development","statusLabel":"Under Development","cas":"141-24-2","hs":"2918.19","form":"Liquid","pack":"Target packaging (to be confirmed)","apps":"Synthetic Ester Lubricants (Target) · Leather Fatliquoring Oils (Target)"},{"slug":"lithium-12-hydroxystearate","name":"Lithium 12-Hydroxystearate","code":"NDEVSOAP™ LI12","status":"under_development","statusLabel":"Under Development","cas":"7620-77-1","hs":"2918.19","form":"Solid (White Powder / Granules)","pack":"Target packaging (to be confirmed)","apps":"Pre-Formed Grease Thickener Soap · Multipurpose Industrial Greases"},{"slug":"calcium-12-hydroxystearate","name":"Calcium 12-Hydroxystearate","code":"NDEVSOAP™ CA12","status":"under_development","statusLabel":"Under Development","cas":"3159-62-4","hs":"2918.19","form":"Solid (Fine White Powder)","pack":"Target packaging (to be confirmed)","apps":"Water-Resistant Lubricating Greases · Rigid PVC Extrusion Lubrication"},{"slug":"zinc-undecylenate","name":"Zinc Undecylenate","code":"NDEVSOAP™ ZNU","status":"under_development","statusLabel":"Under Development","cas":"557-08-4","hs":"2918.19","form":"Solid (Fine White Powder)","pack":"Target packaging (to be confirmed)","apps":"Personal-Care Formulations (Target) · Industrial Uses (Target)"},{"slug":"zinc-ricinoleate","name":"Zinc Ricinoleate","code":"NDEVSOAP™ ZNR","status":"under_development","statusLabel":"Under Development","cas":"13040-19-2","hs":"2918.19","form":"Solid (Fine Powder / Pellets)","pack":"Target packaging (to be confirmed)","apps":"Cosmetic Deodorants & Body Sprays · Household Fabric & Pet Odor Control"},{"slug":"blown-oxidized-castor-oil","name":"Blown (Oxidized) Castor Oil","code":"NDEVOX™ BLO","status":"under_development","statusLabel":"Under Development","cas":"68187-84-8","hs":"1518.00","form":"Heavy Viscous Liquid","pack":"Target packaging (to be confirmed)","apps":"Lithographic Printing Inks · Hydraulic Fluid Formulations"}];
+
+  // ── 1. Global Ctrl+K Grade Search Palette ────────────────────────────────
+  (function initSearchPalette() {
+    const PAGES = [
+      { title: 'All 32 Products & TDS Catalog', sub: 'Filter by supply status, industry or grade', url: '/products', badge: 'CATALOG' },
+      { title: 'Process Flow & Seed-to-Derivative Architecture', sub: 'Mechanical crushing, refining & catalysis', url: '/process-flow', badge: 'PROCESS' },
+      { title: 'Castor Chemistry Tree (5 Synthesis Pathways)', sub: 'Interactive chemical taxonomy across 32 grades', url: '/chemistry-tree', badge: 'TREE' },
+      { title: 'Our Plant (50 TPD Deodar Facility)', sub: 'Integrated crushing & refining operations', url: '/plant', badge: 'PLANT' },
+      { title: 'Quality Assurance & Analytical QC', sub: 'Lot COA, TDS, SDS & 3rd-party inspection', url: '/quality', badge: 'QUALITY' },
+      { title: 'Global Export & Container Calculator', sub: 'Kandla, Mundra, JNPT & Incoterms 2020', url: '/castor-oil-exporter-india', badge: 'EXPORT' },
+      { title: 'Request Quote or Sample Dispatch', sub: 'Commercial enquiries & buyer qualification', url: '/contact', badge: 'CONTACT' }
+    ];
+
+    const SEARCH_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>';
+
+    // Inject subtle search button inside desktop .header-cta and mobile drawer
+    const cta = document.querySelector('.header-cta');
+    if (cta && !cta.querySelector('.header-search-btn')) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'header-search-btn';
+      btn.setAttribute('aria-label', 'Search 32 grades (Ctrl+K)');
+      btn.setAttribute('title', 'Search 32 grades, CAS or HS code (Ctrl+K)');
+      btn.innerHTML = SEARCH_SVG + '<span class="header-search-label">Search</span><kbd class="header-search-kbd">Ctrl K</kbd>';
+      btn.addEventListener('click', openPalette);
+      cta.insertBefore(btn, cta.firstChild);
+    }
+    const mobileList = document.querySelector('.mobile-nav-list');
+    if (mobileList && !document.querySelector('.mobile-search-btn')) {
+      const mBtn = document.createElement('button');
+      mBtn.type = 'button';
+      mBtn.className = 'mobile-search-btn';
+      mBtn.innerHTML = '<span>Search 32 Grades &amp; CAS</span>' + SEARCH_SVG;
+      mBtn.addEventListener('click', () => {
+        if (typeof closeDrawer === 'function') closeDrawer();
+        openPalette();
+      });
+      mobileList.parentNode.insertBefore(mBtn, mobileList);
+    }
+
+    let backdrop = null, inputEl = null, listEl = null, selIdx = 0;
+
+    function buildModal() {
+      backdrop = document.createElement('div');
+      backdrop.className = 'search-palette-backdrop';
+      backdrop.setAttribute('hidden', '');
+      backdrop.setAttribute('role', 'dialog');
+      backdrop.setAttribute('aria-modal', 'true');
+      backdrop.setAttribute('aria-label', 'Search Nagdev Products catalog and pages');
+      backdrop.innerHTML = `
+        <div class="search-palette-modal">
+          <div class="search-palette-input-row">
+            ${SEARCH_SVG}
+            <input type="text" placeholder="Search 32 grades, brand code (FSG, HCO, 12-HSA), CAS or HS..." aria-label="Search grades or CAS">
+            <span class="header-search-kbd">ESC</span>
+          </div>
+          <div class="search-palette-list"></div>
+        </div>
+      `;
+      document.body.appendChild(backdrop);
+      inputEl = backdrop.querySelector('input');
+      listEl = backdrop.querySelector('.search-palette-list');
+
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) closePalette();
+      });
+      inputEl.addEventListener('input', () => {
+        selIdx = 0;
+        renderResults(inputEl.value);
+      });
+      inputEl.addEventListener('keydown', (e) => {
+        const items = Array.from(listEl.querySelectorAll('.search-palette-item'));
+        if (e.key === 'ArrowDown' && items.length) {
+          e.preventDefault();
+          selIdx = (selIdx + 1) % items.length;
+          items.forEach((el, i) => el.classList.toggle('is-selected', i === selIdx));
+          items[selIdx].scrollIntoView({ block: 'nearest' });
+        } else if (e.key === 'ArrowUp' && items.length) {
+          e.preventDefault();
+          selIdx = (selIdx - 1 + items.length) % items.length;
+          items.forEach((el, i) => el.classList.toggle('is-selected', i === selIdx));
+          items[selIdx].scrollIntoView({ block: 'nearest' });
+        } else if (e.key === 'Enter' && items[selIdx]) {
+          e.preventDefault();
+          window.location.href = items[selIdx].getAttribute('href');
+        }
+      });
+    }
+
+    function escapeH(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[m]);
+    }
+
+    function renderResults(qRaw) {
+      const q = (qRaw || '').trim().toLowerCase();
+      const prods = q
+        ? NAGDEV_CATALOG.filter(p =>
+            p.name.toLowerCase().includes(q) ||
+            p.code.toLowerCase().includes(q) ||
+            p.cas.toLowerCase().includes(q) ||
+            p.hs.toLowerCase().includes(q) ||
+            p.form.toLowerCase().includes(q) ||
+            p.apps.toLowerCase().includes(q)
+          ).slice(0, 10)
+        : NAGDEV_CATALOG.slice(0, 7);
+
+      const pgs = q
+        ? PAGES.filter(p => p.title.toLowerCase().includes(q) || p.sub.toLowerCase().includes(q) || p.badge.toLowerCase().includes(q))
+        : PAGES.slice(0, 5);
+
+      let html = '';
+      if (prods.length) {
+        html += `<div class="search-palette-group">${q ? 'Matching Grades' : 'Regular Supply & Featured Grades'} (${prods.length})</div>`;
+        prods.forEach((p, idx) => {
+          html += `
+            <a href="/products/${p.slug}" class="search-palette-item${idx === 0 ? ' is-selected' : ''}">
+              <div class="search-palette-item-main">
+                <span class="search-palette-item-title">${escapeH(p.name)}</span>
+                <span class="search-palette-item-sub">${escapeH(p.code)} · CAS ${escapeH(p.cas)} · HS ${escapeH(p.hs)}</span>
+              </div>
+              <span class="search-palette-item-badge">${escapeH(p.statusLabel)}</span>
+            </a>`;
+        });
+      }
+      if (pgs.length) {
+        html += `<div class="search-palette-group">Site Sections</div>`;
+        pgs.forEach((p, idx) => {
+          const activeFirst = !prods.length && idx === 0;
+          html += `
+            <a href="${p.url}" class="search-palette-item${activeFirst ? ' is-selected' : ''}">
+              <div class="search-palette-item-main">
+                <span class="search-palette-item-title">${escapeH(p.title)}</span>
+                <span class="search-palette-item-sub">${escapeH(p.sub)}</span>
+              </div>
+              <span class="search-palette-item-badge">${escapeH(p.badge)}</span>
+            </a>`;
+        });
+      }
+      if (!prods.length && !pgs.length) {
+        html = '<div style="padding:1.5rem;text-align:center;font-size:0.85rem;color:var(--text-muted);">No matching grades or pages found. Try CAS 8001-79-4, FSG, HCO, or DCO.</div>';
+      }
+      listEl.innerHTML = html;
+    }
+
+    function openPalette() {
+      if (!backdrop) buildModal();
+      backdrop.removeAttribute('hidden');
+      inputEl.value = '';
+      selIdx = 0;
+      renderResults('');
+      setTimeout(() => inputEl.focus(), 20);
+    }
+
+    function closePalette() {
+      if (backdrop) backdrop.setAttribute('hidden', '');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (backdrop && !backdrop.hasAttribute('hidden')) closePalette();
+        else openPalette();
+      } else if (e.key === 'Escape' && backdrop && !backdrop.hasAttribute('hidden')) {
+        closePalette();
+      }
+    });
+  })();
+
+  // ── 2. Product Detail Order Tonnage & Packing Breakdown Slider ───────────
+  (function initProductTonnageSlider() {
+    const summaryStrip = document.querySelector('.product-summary-strip .container');
+    if (!summaryStrip) return;
+    const slug = (window.location.pathname.replace(/\/+$/, '').split('/').pop() || '').replace(/\.html$/, '');
+    const prod = NAGDEV_CATALOG.find(p => p.slug === slug);
+    if (!prod) return;
+
+    const isSolid = /solid|flake|powder|cake|meal|pellet|soap|crystal/i.test(prod.form);
+    const isDev = prod.status === 'under_development';
+    const headingText = isDev
+      ? 'Development Batch &amp; Packaging Sizing Reference'
+      : 'Bulk Volume &amp; Packaging Breakdown';
+    const subEyebrow = isDev
+      ? 'UNDER DEVELOPMENT · TECHNICAL ENQUIRY SIZING'
+      : 'INTERACTIVE DISPATCH &amp; PACKING ESTIMATOR';
+
+    const box = document.createElement('div');
+    box.className = 'tonnage-widget';
+    box.innerHTML = `
+      <div class="tonnage-head">
+        <div>
+          <span class="tonnage-eyebrow">${subEyebrow}</span>
+          <h3 class="tonnage-title">${headingText}</h3>
+        </div>
+        <div style="font-family:var(--font-mono);font-size:0.85rem;font-weight:700;color:var(--forest);" data-tonnage-out="mt-top">16 MT Net</div>
+      </div>
+      <input type="range" class="tonnage-slider" min="1" max="24" step="1" value="16" aria-label="Order tonnage 1 to 24 MT">
+      <div class="tonnage-scale"><span>1 MT</span><span>16 MT (~80 Drums)</span><span>20–22 MT (Flexitank)</span><span>24 MT</span></div>
+      <div class="tonnage-metrics">
+        <div class="tonnage-metric"><span>${isSolid ? '25 kg Bag Count' : '180 kg Steel Drums'}</span><strong data-tonnage-out="u1">—</strong></div>
+        <div class="tonnage-metric"><span>${isSolid ? 'Jumbo / Super Sacks' : '950 kg IBC Totes'}</span><strong data-tonnage-out="u2">—</strong></div>
+        <div class="tonnage-metric"><span>Suggested FCL Setup</span><strong data-tonnage-out="fcl">—</strong></div>
+      </div>
+      <a href="/contact?type=quote&product=${encodeURIComponent(prod.slug)}" class="btn btn-primary btn-sm" data-tonnage-out="cta">
+        Request Quotation for 16 MT →
+      </a>
+    `;
+    summaryStrip.appendChild(box);
+
+    const slider = box.querySelector('.tonnage-slider');
+    const outTop = box.querySelector('[data-tonnage-out="mt-top"]');
+    const out1 = box.querySelector('[data-tonnage-out="u1"]');
+    const out2 = box.querySelector('[data-tonnage-out="u2"]');
+    const outFcl = box.querySelector('[data-tonnage-out="fcl"]');
+    const outCta = box.querySelector('[data-tonnage-out="cta"]');
+
+    function update() {
+      const mt = Number(slider.value) || 16;
+      outTop.textContent = `${mt} MT Net (${prod.code})`;
+      if (isSolid) {
+        const bags = Math.ceil((mt * 1000) / 25);
+        const jumbos = Math.ceil((mt * 1000) / 500);
+        out1.textContent = `${bags.toLocaleString()} × 25 kg Bags`;
+        out2.textContent = `~${jumbos} × 500 kg Bags`;
+        outFcl.textContent = mt <= 16 ? '1 × 20ft FCL (Palletized)' : (mt <= 20 ? '1 × 20ft FCL (Max Payload)' : '1 × 40ft HC FCL');
+      } else {
+        const drums = Math.ceil((mt * 1000) / 180);
+        const totes = Math.ceil((mt * 1000) / 950);
+        out1.textContent = `~${drums} × 180 kg Drums`;
+        out2.textContent = `~${totes} × 950 kg IBCs`;
+        outFcl.textContent = mt < 14 ? 'Palletized Drums / LCL' : (mt <= 19 ? '1 × 20ft FCL (Drums / IBC)' : '20ft Flexitank / ISO Tank');
+      }
+      outCta.textContent = isDev ? `Enquire Development Volume (${mt} MT) →` : `Request Quotation for ${mt} MT →`;
+      const note = `${prod.name} (${prod.code}) — Volume estimate: ${mt} MT (${outFcl.textContent})`;
+      outCta.setAttribute('href', `/contact?type=quote&product=${encodeURIComponent(prod.slug)}&note=${encodeURIComponent(note)}`);
+    }
+    slider.addEventListener('input', update);
+    update();
+  })();
+
+  // ── 3. Catalog Side-by-Side 3-Grade Comparison Bar & Modal (/products) ───
+  (function initCatalogCompare() {
+    const grid = document.getElementById('products-grid');
+    if (!grid) return;
+
+    const PRESETS = [
+      { label: 'Oils: FSG vs Commercial vs PPG', slugs: ['first-special-grade-castor-oil', 'commercial-castor-oil', 'ppg-castor-oil'] },
+      { label: 'Waxes & Grease: HCO vs 12-HSA', slugs: ['hydrogenated-castor-oil', '12-hydroxystearic-acid'] },
+      { label: 'Coatings: DCO vs DCO Fatty Acid', slugs: ['dehydrated-castor-oil', 'dco-fatty-acid'] }
+    ];
+
+    let selected = [];
+
+    // Inject Compare preset bar cleanly above #products-grid
+    const bar = document.createElement('div');
+    bar.className = 'compare-presets-bar';
+    bar.innerHTML = '<span class="compare-presets-label">Compare Benchmarks:</span>' +
+      PRESETS.map((pr, idx) => `<button type="button" class="compare-chip-btn" data-preset="${idx}">${pr.label}</button>`).join('');
+    grid.parentNode.insertBefore(bar, grid);
+
+    // Add Compare button on each card footer
+    grid.querySelectorAll('.product-card').forEach((card) => {
+      const slug = card.id.replace(/^card-/, '');
+      const foot = card.querySelector('.product-card-footer');
+      if (!foot || foot.querySelector('.compare-card-btn')) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'compare-card-btn';
+      btn.setAttribute('data-compare-slug', slug);
+      btn.textContent = '+ Compare';
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        togglePick(slug);
+      });
+      foot.appendChild(btn);
+    });
+
+    // Sticky tray + comparison modal
+    const tray = document.createElement('div');
+    tray.className = 'compare-tray';
+    tray.setAttribute('hidden', '');
+    document.body.appendChild(tray);
+
+    const overlay = document.createElement('div');
+    overlay.className = 'compare-modal-overlay';
+    overlay.setAttribute('hidden', '');
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', 'Side-by-Side Grade Comparison');
+    document.body.appendChild(overlay);
+
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay || e.target.closest('[data-compare-close]')) {
+        overlay.setAttribute('hidden', '');
+      }
+    });
+
+    bar.querySelectorAll('[data-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-preset'));
+        selected = PRESETS[idx].slugs.slice(0, 3);
+        syncButtons();
+        openCompareModal();
+      });
+    });
+
+    function togglePick(slug) {
+      if (selected.includes(slug)) {
+        selected = selected.filter(s => s !== slug);
+      } else if (selected.length < 3) {
+        selected.push(slug);
+      } else {
+        if (window.showToast) window.showToast('Select up to 3 grades for side-by-side comparison');
+        return;
+      }
+      syncButtons();
+    }
+
+    function syncButtons() {
+      grid.querySelectorAll('.compare-card-btn').forEach(btn => {
+        const s = btn.getAttribute('data-compare-slug');
+        const on = selected.includes(s);
+        btn.classList.toggle('is-picked', on);
+        btn.textContent = on ? '✓ Selected' : '+ Compare';
+      });
+      if (!selected.length) {
+        tray.setAttribute('hidden', '');
+      } else {
+        tray.removeAttribute('hidden');
+        const names = selected.map(s => (NAGDEV_CATALOG.find(p => p.slug === s) || {}).code || s).join(' · ');
+        tray.innerHTML = `
+          <div style="font-family:var(--font-mono);font-size:0.78rem;">
+            <strong style="color:var(--gold-on-dark);">${selected.length}/3 Selected:</strong> ${names}
+          </div>
+          <div style="display:flex;gap:0.5rem;align-items:center;">
+            <button type="button" class="btn btn-sm" style="color:#FDFAF5;border:1px solid rgba(255,255,255,0.3);padding:0.35rem 0.7rem;" data-tray-clear>Clear</button>
+            <button type="button" class="btn btn-gold btn-sm" style="color:#071E0E;font-weight:700;padding:0.35rem 0.85rem;" data-tray-open>Compare Side-by-Side →</button>
+          </div>
+        `;
+        tray.querySelector('[data-tray-clear]').addEventListener('click', () => { selected = []; syncButtons(); });
+        tray.querySelector('[data-tray-open]').addEventListener('click', openCompareModal);
+      }
+    }
+
+    function openCompareModal() {
+      const items = selected.map(s => NAGDEV_CATALOG.find(p => p.slug === s)).filter(Boolean);
+      if (!items.length) return;
+      overlay.removeAttribute('hidden');
+      const cols = items.map(p => `<th style="background:var(--forest);color:#FDFAF5;width:auto;">${p.name}</th>`).join('');
+      const row = (label, fn) => `<tr><th>${label}</th>${items.map(p => `<td>${fn(p)}</td>`).join('')}</tr>`;
+      overlay.innerHTML = `
+        <div class="compare-modal">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--border-light);padding-bottom:0.85rem;">
+            <div>
+              <span class="tonnage-eyebrow">Side-by-Side Technical Benchmark</span>
+              <h2 style="font-family:var(--font-display);font-size:1.6rem;color:var(--forest);margin:0;">Grade Comparison Matrix</h2>
+            </div>
+            <button type="button" data-compare-close style="font-size:1.1rem;padding:0.35rem 0.65rem;border:1px solid var(--border);border-radius:4px;">✕</button>
+          </div>
+          <table class="compare-table">
+            <thead><tr><th>Parameter</th>${cols}</tr></thead>
+            <tbody>
+              ${row('Brand Code', p => `<strong style="font-family:var(--font-mono);color:var(--gold-text);">${p.code}</strong>`)}
+              ${row('Supply Status', p => p.statusLabel)}
+              ${row('CAS Number', p => `<span style="font-family:var(--font-mono);">${p.cas}</span>`)}
+              ${row('HS Code', p => `<span style="font-family:var(--font-mono);">${p.hs}</span>`)}
+              ${row('Physical Form', p => p.form)}
+              ${row('Packaging', p => p.pack)}
+              ${row('Applications', p => p.apps || '—')}
+              ${row('Full Specs', p => `<a href="/products/${p.slug}" class="btn btn-outline btn-sm" style="padding:0.3rem 0.7rem;font-size:0.74rem;">View TDS →</a>`)}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+  })();
+
+  // ── 4. /plant Interactive 4-Stage Refinery Showcase Tabs ─────────────────
+  document.querySelectorAll('[data-refinery-showcase]').forEach((wrap) => {
+    const tabs = wrap.querySelectorAll('.refinery-tab[data-stage]');
+    const panels = wrap.querySelectorAll('.refinery-panel[data-stage-panel]');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const st = tab.getAttribute('data-stage');
+        tabs.forEach(t => {
+          const on = t === tab;
+          t.classList.toggle('active', on);
+          t.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        panels.forEach(p => {
+          p.style.display = p.getAttribute('data-stage-panel') === st ? 'grid' : 'none';
+        });
+      });
+    });
+  });
 
 })();

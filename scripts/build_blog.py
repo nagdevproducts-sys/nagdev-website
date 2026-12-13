@@ -1082,7 +1082,7 @@ def update_homepage(published_posts):
   <div class="container">
     <div class="section-header fade-up" style="text-align:center; max-width:760px; margin: 0 auto 3rem;">
       <span class="section-eyebrow" style="color:var(--gold);font-weight:700;letter-spacing:0.1em;text-transform:uppercase;font-size:0.85rem;">Technical Perspectives</span>
-      <h2 class="section-title" id="insights-heading" style="font-family:var(--font-heading);font-size:2.4rem;color:var(--forest);margin:0.5rem 0 1rem;">
+      <h2 class="section-title" id="insights-heading" style="font-family:var(--font-display);font-weight:600;font-size:2.4rem;color:var(--forest);margin:0.5rem 0 1rem;">
         Latest Technical Publications
       </h2>
       <p class="section-sub" style="color:var(--charcoal-soft);font-size:1.05rem;line-height:1.6;">
