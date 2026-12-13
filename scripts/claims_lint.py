@@ -975,6 +975,26 @@ def check_r10_table_sources(content: str, file_path_str: str, repo_root: Path = 
 
 
 
+
+def _matches_path_exemption(file_path_str: str, exempt_paths: list) -> bool:
+    """Match repo-relative path OR live production URL (with or without .html / mode suffix)."""
+    if not exempt_paths:
+        return False
+    norm = re.sub(r"\s+\((?:plain|cache-busted)\)$", "", file_path_str.strip(), flags=re.IGNORECASE)
+    norm = norm.replace("\\", "/").lower()
+    norm = re.sub(r"^https?://[^/]+/", "", norm).lstrip("/")
+    if not norm:
+        norm = "index.html"
+    norm_no_ext = norm[:-5] if norm.endswith(".html") else norm
+
+    for ep in exempt_paths:
+        ep_norm = ep.strip().replace("\\", "/").lower().lstrip("/")
+        ep_no_ext = ep_norm[:-5] if ep_norm.endswith(".html") else ep_norm
+        if norm_no_ext == ep_no_ext or norm_no_ext.endswith("/" + ep_no_ext):
+            return True
+    return False
+
+
 def check_r11_banned_phrases(lines: list, file_path_str: str, exemptions: dict = None):
 
     findings = []
@@ -991,7 +1011,7 @@ def check_r11_banned_phrases(lines: list, file_path_str: str, exemptions: dict =
             if re.search(pattern, line, re.IGNORECASE):
 
                 _ex_paths = _r11b_exemptions.get(phrase.lower(), [])
-                if any(_r11b_norm.endswith(ep.lower().replace("\\", "/")) for ep in _ex_paths):
+                if _matches_path_exemption(file_path_str, _ex_paths):
                     continue
 
                 findings.append({
@@ -3597,7 +3617,7 @@ def lint_content(content: str, file_path_str: str, facts: dict):
 
             # Check path-based exemptions from facts-register.json
             _exempt_paths = _phrase_exemptions.get(phrase_clean, [])
-            if any(_norm_path.endswith(ep.lower().replace("\\", "/")) for ep in _exempt_paths):
+            if _matches_path_exemption(file_path_str, _exempt_paths):
                 continue
 
             pat = get_compiled_banned_pattern(phrase)
@@ -3658,7 +3678,7 @@ def lint_content(content: str, file_path_str: str, facts: dict):
                     # Check path-based exemptions
                     _proc_key = proc_name.split("/")[0].strip().lower()
                     _r11_exempt = _r11_phrase_exemptions.get(_proc_key, [])
-                    if any(_r11_norm_path.endswith(ep.lower().replace("\\", "/")) for ep in _r11_exempt):
+                    if _matches_path_exemption(file_path_str, _r11_exempt):
                         continue
 
                     findings.append({
@@ -3886,10 +3906,7 @@ def lint_content(content: str, file_path_str: str, facts: dict):
     # File-level exemptions: pages whose TOPIC is Banaskantha sourcing are exempt from R5.
     # These are added in seo/facts-register.json under "r5_banaskantha_file_exemptions".
     _r5_file_exempts = facts.get("r5_banaskantha_file_exemptions", [])
-    _r5_skip_file = any(
-        file_path_str == ex or file_path_str.endswith("/" + ex) or file_path_str.endswith("\\" + ex)
-        for ex in _r5_file_exempts
-    )
+    _r5_skip_file = _matches_path_exemption(file_path_str, _r5_file_exempts)
 
     # ----------------------------------------------------
 
