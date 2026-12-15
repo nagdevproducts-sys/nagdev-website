@@ -70,7 +70,7 @@ class SpecModalController {
         if (window.quoteApp) {
           window.quoteApp.openModal(name);
         } else {
-          window.location.href = `contact.html?product=${encodeURIComponent(name)}`;
+          window.location.href = `/contact?product=${encodeURIComponent(name)}`;
         }
       });
     }

@@ -9,7 +9,14 @@
  *  3. All other requests: pass through untouched.
  */
 export const config = {
-  matcher: ['/', '/blog-admin', '/blog-admin.html'],
+  matcher: [
+    '/',
+    '/blog-admin',
+    '/blog-admin.html',
+    '/products/:path*',
+    '/product/:path*',
+    '/product-category/:path*',
+  ],
 };
 
 export default function middleware(request) {
@@ -48,6 +55,22 @@ export default function middleware(request) {
 
   // ── Rule 2: 410 Gone for WordPress legacy wc-ajax on homepage ─────────────
   if (pathname === '/' && url.searchParams.has('wc-ajax')) {
+    return new Response('Gone', {
+      status: 410,
+      headers: {
+        'Content-Type': 'text/plain',
+        'Cache-Control': 'no-store',
+      },
+    });
+  }
+
+  // ── Rule 2b: Single-hop 410 Gone for legacy WP product/category & template crawls
+  if (
+    pathname.startsWith('/product/') ||
+    pathname.startsWith('/product-category/') ||
+    (pathname.startsWith('/products/') &&
+      (pathname.includes('${') || pathname.toLowerCase().includes('%24%7b')))
+  ) {
     return new Response('Gone', {
       status: 410,
       headers: {

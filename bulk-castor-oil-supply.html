@@ -1767,7 +1767,7 @@
 
     grid.innerHTML = items.map(p => `
 
-      <a href="/products/${p.id}" class="product-card${p.isSpecialtyRange ? ' is-specialty' : ''}" id="card-${p.id}" role="listitem"
+      <a href="${['', 'products', encodeURIComponent(p.id)].join('/')}" class="product-card${p.isSpecialtyRange ? ' is-specialty' : ''}" id="card-${p.id}" role="listitem"
 
          aria-label="View specifications for ${p.name}">
 
@@ -1889,7 +1889,7 @@
 
     if (pageBtn) {
 
-      pageBtn.href = `/products/${p.id}`;
+      pageBtn.href = ['', 'products', encodeURIComponent(p.id)].join('/');
 
     }
 
@@ -1901,7 +1901,7 @@
 
     if (enquireBtn) {
 
-      enquireBtn.href = `contact.html?type=quote&product=${encodeURIComponent(p.name)}`;
+      enquireBtn.href = `/contact?type=quote&product=${encodeURIComponent(p.name)}`;
 
     }
 
@@ -1963,7 +1963,7 @@
 
         renderGrid();
 
-        history.replaceState(null, '', activeFilter === 'all' ? 'products.html' : `?filter=${activeFilter}`);
+        history.replaceState(null, '', activeFilter === 'all' ? window.location.pathname : `?filter=${activeFilter}`);
 
       });
 
@@ -2031,7 +2031,7 @@
 
         if (!currentProductId) return;
 
-        window.open('/downloads/tds/' + currentProductId + '.pdf', '_blank', 'noopener,noreferrer');
+        window.open(['', 'downloads', 'tds', encodeURIComponent(currentProductId) + '.pdf'].join('/'), '_blank', 'noopener,noreferrer');
 
       });
 
@@ -2053,7 +2053,7 @@
 
         if (p) {
 
-          window.location.href = `contact.html?type=sample&product=${encodeURIComponent(p.name)}`;
+          window.location.href = `/contact?type=sample&product=${encodeURIComponent(p.name)}`;
 
         }
 
@@ -2077,7 +2077,7 @@
 
         if (p) {
 
-          window.location.href = `contact.html?type=sds&product=${encodeURIComponent(p.name)}`;
+          window.location.href = `/contact?type=sds&product=${encodeURIComponent(p.name)}`;
 
         }
 

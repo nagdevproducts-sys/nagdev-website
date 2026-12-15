@@ -67,6 +67,56 @@
       "statusCode": 301
     },
     {
+      "source": "/about-us/",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/inquiry/",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/inquiry",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/career/",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/career",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/credentials/",
+      "destination": "/certifications",
+      "statusCode": 301
+    },
+    {
+      "source": "/credentials",
+      "destination": "/certifications",
+      "statusCode": 301
+    },
+    {
+      "source": "/downloads/tds/",
+      "destination": "/resources",
+      "statusCode": 301
+    },
+    {
+      "source": "/downloads/tds",
+      "destination": "/resources",
+      "statusCode": 301
+    },
+    {
       "source": "/:path+/",
       "destination": "/:path+",
       "statusCode": 301
